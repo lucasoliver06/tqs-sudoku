@@ -8,13 +8,15 @@ public class Posicion {
     public Posicion(int fila, int columna) {
     }
 
-    public int getFila() {
-        return 0;
-    }
+    public int getFila() { return fila; }
 
     public int getColumna() {
-        return 0;
+        return columna;
     }
+
+    public void setFila(int fila) { this.fila = fila; }
+
+    public void setColumna(int columna) { this.columna = columna; }
 
     public boolean esValida() {
         return false;
