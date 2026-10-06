@@ -1,4 +1,4 @@
-package main.modelo;
+package src.model;
 
 public class Posicion {
 
@@ -18,7 +18,7 @@ public class Posicion {
 
     public void setColumna(int columna) { this.columna = columna; }
 
-    public boolean esValida() {
-        return false;
+    public static boolean esValida(int fila, int columna) {
+        return(fila <= 8 || fila >= 0 || columna <= 8 || columna >= 0);
     }
 }
