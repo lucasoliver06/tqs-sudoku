@@ -9,7 +9,7 @@ public class GameController {
     private SudokuView view;
     private SudokuValidator validator;
 
-    public GameController(SudokuBoard model, SudokuView view, SudokuValidator validator) { ... }
+    public GameController(SudokuBoard model, SudokuView view, SudokuValidator validator) { }
 
     // Quan l'usuari clica un número a la pantalla
     public void handleUserInput(int row, int col, int num) {
@@ -18,7 +18,7 @@ public class GameController {
         // 3. Si és invàlid -> view.showError(...)
     }
 
-    public void handleClearCell(int row, int col) { ... }
+    public void handleClearCell(int row, int col) {  }
     
-    public void checkVictoryCondition() { ... }
+    public void checkVictoryCondition() { }
 }
