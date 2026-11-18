@@ -75,7 +75,7 @@ class SudokuValidatorTest {
 	@Test
 	void testCheckCol() {
 		//Particions equivalents (les pots posar aquí si vols tenir-ho tot junt)
-	    assertTrue(validator.checkCol(board, 0, 4));
+	    assertTrue(validator.checkCol(board, 0, 3));
 	    assertTrue(validator.checkCol(board, 4, 5));
 	    assertFalse(validator.checkCol(board, 0, 6)); // Canvia el 6 per un que sàpigues que ESTÀ a la col 0
 	    assertFalse(validator.checkCol(board, 4, 8)); // Canvia el 8 per un que sàpigues que ESTÀ a la col 4
@@ -91,7 +91,7 @@ class SudokuValidatorTest {
 	    
 	    //Valors límit i frontera numero a insertar
 	    assertTrue(validator.checkCol(board, 0, 1));
-	    assertTrue(validator.checkCol(board, 0, 4));
+	    assertTrue(validator.checkCol(board, 0, 3));
 	    assertTrue(validator.checkCol(board, 0, 9));
 	    
 	    assertThrows(AssertionError.class, () -> validator.checkCol(board, 0, 0), 
