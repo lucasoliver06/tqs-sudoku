@@ -9,8 +9,9 @@ import model.SudokuValidator;
 
 class SudokuValidatorTest {
 	
-	SudokuValidator validator;
-	int[][] testGrid;
+	private SudokuValidator validator;
+	private int[][] testGrid;
+	private SudokuBoard board;
 	
 	@BeforeEach
 	void setUp() {
@@ -27,6 +28,8 @@ class SudokuValidatorTest {
             {0, 0, 0, 4, 1, 9, 0, 0, 5}, 
             {0, 0, 0, 0, 8, 0, 0, 7, 9}  
         };
+        
+        board = new SudokuBoard(testGrid);
 	}
 
 	@Test
@@ -36,7 +39,9 @@ class SudokuValidatorTest {
 
 	@Test
 	void testCheckRow() {
-		fail("Not yet implemented");
+		
+		assertFalse(validator.checkRow(board, 0, 3));
+		assertTrue(validator.checkRow(board, 0, 4));
 	}
 
 	@Test
