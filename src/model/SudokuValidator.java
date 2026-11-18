@@ -11,11 +11,11 @@ public class SudokuValidator {
     protected boolean checkRow(SudokuBoard board, int row, int num) { 
     	
     	for(int i = 0; i < 9; i++) {
-    		if(board[row][i] == num) {
+    		if(board.getNumber(row, i) == num) {
     			return false;
     		}
-    		return true;
     	}
+    	return true;
     }
     protected boolean checkCol(SudokuBoard board, int col, int num) { 
     	return false;
