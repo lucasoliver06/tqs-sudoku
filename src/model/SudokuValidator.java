@@ -20,7 +20,10 @@ public class SudokuValidator {
     	}
     	return true;
     }
-    protected boolean checkCol(SudokuBoard board, int col, int num) { 
+    public boolean checkCol(SudokuBoard board, int col, int num) { 
+    	
+    	assert (col >= 0 && col <= 8) : "La columna ha d'estar entre 0 i 8";
+        assert (num >= 1 && num <= 9) : "El número a inserir ha d'estar entre 1 i 9";
     	
     	for (int i = 0; i < 9; i++) {
             if (board.getNumber(i, col) == num) {
