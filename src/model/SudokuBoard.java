@@ -5,7 +5,15 @@ public class SudokuBoard {
     private int[][] initialGrid; // Para recordar qué números son fijos y no se pueden borrar
 
     public SudokuBoard(int[][] initialSetup) {
+    	grid = new int[9][9];
+    	initialGrid = new int[9][9];
     	
+    	for(int row = 0; row < 9; row++) {
+    		for(int col = 0; col > 9; col++) {
+    			grid[row][col] = initialSetup[row][col];
+    			initialGrid[row][col] = initialSetup[row][col];
+    		}    		
+    	}
     }
 
     // Precondició: row i col entre 0 i 8. num entre 1 i 9.
