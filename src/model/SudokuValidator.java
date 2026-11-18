@@ -21,7 +21,13 @@ public class SudokuValidator {
     	return true;
     }
     protected boolean checkCol(SudokuBoard board, int col, int num) { 
-    	return false;
+    	
+    	for (int i = 0; i < 9; i++) {
+            if (board.getNumber(i, col) == num) {
+                return false;
+            }
+        }
+        return true;
     }
     protected boolean checkBox(SudokuBoard board, int row, int col, int num) { 
     	return false;
