@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import model.SudokuBoard;
 import model.SudokuValidator;
 
 class SudokuValidatorTest {
@@ -40,8 +41,42 @@ class SudokuValidatorTest {
 	@Test
 	void testCheckRow() {
 		
-		assertFalse(validator.checkRow(board, 0, 3));
+		//Particions equivalents
 		assertTrue(validator.checkRow(board, 0, 4));
+		assertTrue(validator.checkRow(board, 4, 5));
+		assertFalse(validator.checkRow(board, 0, 3));
+		assertFalse(validator.checkRow(board, 4, 4));
+		
+		//Valors límit i frontera espai tauler
+		assertFalse(validator.checkRow(board, -1, 2));
+		assertTrue(validator.checkRow(board, 0, 2));
+		
+		// Fronteres invàlides amb assertThrows
+		assertThrows(AssertionError.class, () -> validator.checkRow(board, -1, 2), 
+		    "Hauria de saltar l'assert de fila < 0");
+
+		assertThrows(AssertionError.class, () -> validator.checkRow(board, 9, 2), 
+		    "Hauria de saltar l'assert de fila > 8");
+
+		// Valors límit i frontera numero a insertar
+		assertTrue(validator.checkRow(board, 0, 1)); // Límit inferior vàlid
+		assertTrue(validator.checkRow(board, 0, 4)); // Valor mig
+		assertTrue(validator.checkRow(board, 0, 9)); // Límit superior vàlid
+
+		// Fronteres invàlides amb assertThrows
+		assertThrows(AssertionError.class, () -> validator.checkRow(board, 0, 0), 
+		    "Hauria de saltar l'assert de numero < 1");
+
+		assertThrows(AssertionError.class, () -> validator.checkRow(board, 0, 10), 
+		    "Hauria de saltar l'assert de numero > 9");
+
+
+
+
+		
+
+
+
 	}
 
 	@Test
