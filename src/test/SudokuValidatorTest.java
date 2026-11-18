@@ -48,9 +48,9 @@ class SudokuValidatorTest {
 		assertFalse(validator.checkRow(board, 4, 4));
 		
 		//Valors límit i frontera espai tauler
-		assertFalse(validator.checkRow(board, -1, 2));
 		assertTrue(validator.checkRow(board, 0, 2));
-		
+		assertTrue(validator.checkRow(board, 8, 2));
+
 		// Fronteres invàlides amb assertThrows
 		assertThrows(AssertionError.class, () -> validator.checkRow(board, -1, 2), 
 		    "Hauria de saltar l'assert de fila < 0");
@@ -69,13 +69,6 @@ class SudokuValidatorTest {
 
 		assertThrows(AssertionError.class, () -> validator.checkRow(board, 0, 10), 
 		    "Hauria de saltar l'assert de numero > 9");
-
-
-
-
-		
-
-
 
 	}
 
