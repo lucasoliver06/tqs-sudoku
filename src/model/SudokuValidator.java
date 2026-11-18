@@ -8,7 +8,10 @@ public class SudokuValidator {
     }
 
     // DISSENY PER CONTRACTE: Asserts per garantir que row/col/num estan dins del rang 0-8 i 1-9
-    protected boolean checkRow(SudokuBoard board, int row, int num) { 
+    public boolean checkRow(SudokuBoard board, int row, int num) { 
+    	
+    	assert(row >= 0 && row <= 8): "La fila ha d'estar ente 0 i 8";
+    	assert(num >= 1 && num <= 9): "El valor ha de d'estar entre 1 i 9";
     	
     	for(int i = 0; i < 9; i++) {
     		if(board.getNumber(row, i) == num) {
