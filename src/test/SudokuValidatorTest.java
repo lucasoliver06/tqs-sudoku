@@ -74,9 +74,32 @@ class SudokuValidatorTest {
 
 	@Test
 	void testCheckCol() {
-		assertTrue(validator.checkCol(board, 0, 4));
-	    assertFalse(validator.checkCol(board, 0, 5));
+		//Particions equivalents (les pots posar aquí si vols tenir-ho tot junt)
+	    assertTrue(validator.checkCol(board, 0, 4));
+	    assertTrue(validator.checkCol(board, 4, 5));
+	    assertFalse(validator.checkCol(board, 0, 6)); // Canvia el 6 per un que sàpigues que ESTÀ a la col 0
+	    assertFalse(validator.checkCol(board, 4, 8)); // Canvia el 8 per un que sàpigues que ESTÀ a la col 4
+	    
+	    //Valors límit i frontera espai tauler
+	    assertTrue(validator.checkCol(board, 0, 2));
+	    assertTrue(validator.checkCol(board, 8, 2));
+	    
+	    assertThrows(AssertionError.class, () -> validator.checkCol(board, -1, 2), 
+	        "Hauria de saltar l'assert de columna < 0");
+	    assertThrows(AssertionError.class, () -> validator.checkCol(board, 9, 2), 
+	        "Hauria de saltar l'assert de columna > 8");
+	    
+	    //Valors límit i frontera numero a insertar
+	    assertTrue(validator.checkCol(board, 0, 1));
+	    assertTrue(validator.checkCol(board, 0, 4));
+	    assertTrue(validator.checkCol(board, 0, 9));
+	    
+	    assertThrows(AssertionError.class, () -> validator.checkCol(board, 0, 0), 
+	        "Hauria de saltar l'assert de numero < 1");
+	    assertThrows(AssertionError.class, () -> validator.checkCol(board, 0, 10), 
+	        "Hauria de saltar l'assert de numero > 9");
 	}
+	
 
 	@Test
 	void testCheckBox() {
