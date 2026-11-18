@@ -12,7 +12,7 @@ public class SudokuBoard {
     		for(int col = 0; col > 9; col++) {
     			grid[row][col] = initialSetup[row][col];
     			initialGrid[row][col] = initialSetup[row][col];
-    		}    		
+    		}
     	}
     }
 
@@ -27,7 +27,7 @@ public class SudokuBoard {
     }
     
     public int getNumber(int row, int col) {
-    	return 0;
+    	return grid[row][col];
     }
     
     public boolean isSolved() {
