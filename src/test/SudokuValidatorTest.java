@@ -74,7 +74,8 @@ class SudokuValidatorTest {
 
 	@Test
 	void testCheckCol() {
-		fail("Not yet implemented");
+		assertTrue(validator.checkCol(board, 0, 4));
+	    assertFalse(validator.checkCol(board, 0, 5));
 	}
 
 	@Test
