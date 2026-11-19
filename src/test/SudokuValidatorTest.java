@@ -103,7 +103,10 @@ class SudokuValidatorTest {
 
 	@Test
 	void testCheckBox() {
-		fail("Not yet implemented");
+		//Test inicial
+		assertTrue(validator.checkBox(board, 0, 2, 1)); //Inserir valor vàlid en espai lliure
+		assertFalse(validator.checkBox(board, 0, 2, 3)); //Inserir valor invàlid en espai lliure
+		
 	}
 
 }
