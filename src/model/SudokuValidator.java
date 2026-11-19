@@ -33,6 +33,11 @@ public class SudokuValidator {
         return true;
     }
     public boolean checkBox(SudokuBoard board, int row, int col, int num) { 
+    	
+    	assert (row >= 0 && row <= 8) : "La fila ha d'estar entre 0 i 8";
+        assert (col >= 0 && col <= 8) : "La columna ha d'estar entre 0 i 8";
+        assert (num >= 1 && num <= 9) : "El número a inserir ha d'estar entre 1 i 9";
+    	
     	int startRow = row - (row % 3);
     	int startCol = col - (col % 3);
     	
