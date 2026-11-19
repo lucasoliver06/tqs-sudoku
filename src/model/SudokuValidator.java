@@ -32,7 +32,17 @@ public class SudokuValidator {
         }
         return true;
     }
-    protected boolean checkBox(SudokuBoard board, int row, int col, int num) { 
-    	return false;
+    public boolean checkBox(SudokuBoard board, int row, int col, int num) { 
+    	int startRow = row - (row % 3);
+    	int startCol = col - (col % 3);
+    	
+    	for(int i = startRow; i < 3; i++) {
+    		for(int j = startCol; j < 3; j++) {
+    			if(board.getNumber(i, j) == num) {
+    				return false;
+    			}
+    		}
+    	}
+    	return true;
     }
 }
