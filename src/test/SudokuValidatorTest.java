@@ -35,7 +35,9 @@ class SudokuValidatorTest {
 
 	@Test
 	void testIsValidMove() {
-		fail("Not yet implemented");
+	    // Particions bàsiques (1 vàlida i 1 invàlida)
+	    assertTrue(validator.isValidMove(board, 0, 2, 4));
+	    assertFalse(validator.isValidMove(board, 0, 0, 1)); // Casella inicial fixa (hi ha un 5)
 	}
 
 	@Test
