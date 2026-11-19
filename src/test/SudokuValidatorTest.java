@@ -103,10 +103,42 @@ class SudokuValidatorTest {
 
 	@Test
 	void testCheckBox() {
-		//Test inicial
-		assertTrue(validator.checkBox(board, 0, 2, 1)); //Inserir valor vàlid en espai lliure
-		assertFalse(validator.checkBox(board, 0, 2, 3)); //Inserir valor invàlid en espai lliure
-		
+
+	    // Particions equivalents (caixa inicial, caixa central i frontera entre caixes)
+	    assertTrue(validator.checkBox(board, 0, 0, 4));  // No està a la caixa 0-2, 0-2
+	    assertTrue(validator.checkBox(board, 4, 4, 5));  // No està a la caixa central 3-5, 3-5
+	    assertFalse(validator.checkBox(board, 0, 0, 9)); // El 9 és a (2,1), dins la mateixa caixa
+	    assertFalse(validator.checkBox(board, 4, 4, 6)); // El 6 és a (3,4), dins la caixa central
+	    assertTrue(validator.checkBox(board, 2, 2, 1));  // El 1 és a (1,3), caixa del costat -> no ha d'afectar
+
+	    // Valors límit i frontera de FILA (0 i 8 vàlids; -1 i 9 invàlids)
+	    assertTrue(validator.checkBox(board, 0, 0, 2));
+	    assertTrue(validator.checkBox(board, 8, 0, 2));
+
+	    assertThrows(AssertionError.class, () -> validator.checkBox(board, -1, 0, 2),
+	        "Hauria de saltar l'assert de fila < 0");
+	    assertThrows(AssertionError.class, () -> validator.checkBox(board, 9, 0, 2),
+	        "Hauria de saltar l'assert de fila > 8");
+
+	    // Valors límit i frontera de COLUMNA (0 i 8 vàlids; -1 i 9 invàlids)
+	    assertTrue(validator.checkBox(board, 0, 0, 2));
+	    assertTrue(validator.checkBox(board, 0, 8, 2));
+	    assertTrue(validator.checkBox(board, 8, 8, 1)); // Cantonada extrema inferior dreta
+
+	    assertThrows(AssertionError.class, () -> validator.checkBox(board, 0, -1, 2),
+	        "Hauria de saltar l'assert de columna < 0");
+	    assertThrows(AssertionError.class, () -> validator.checkBox(board, 0, 9, 2),
+	        "Hauria de saltar l'assert de columna > 8");
+
+	    // Valors límit i frontera del NÚMERO a inserir (1 i 9 vàlids; 0 i 10 invàlids)
+	    assertTrue(validator.checkBox(board, 0, 0, 1)); // Límit inferior vàlid
+	    assertTrue(validator.checkBox(board, 0, 0, 4)); // Valor mig
+	    assertTrue(validator.checkBox(board, 0, 8, 9)); // Límit superior vàlid (a la caixa 0,8 no hi ha 9)
+
+	    assertThrows(AssertionError.class, () -> validator.checkBox(board, 0, 0, 0),
+	        "Hauria de saltar l'assert de numero < 1");
+	    assertThrows(AssertionError.class, () -> validator.checkBox(board, 0, 0, 10),
+	        "Hauria de saltar l'assert de numero > 9");
 	}
 
 }
