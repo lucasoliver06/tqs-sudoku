@@ -4,6 +4,12 @@ public class SudokuValidator {
     
     // El mètode principal que orquestra les tres comprovacions
     public boolean isValidMove(SudokuBoard board, int row, int col, int num) { 
+    	
+    	assert (board != null) : "El tauler no pot ser null";
+        assert (row >= 0 && row <= 8) : "La fila ha d'estar entre 0 i 8";
+        assert (col >= 0 && col <= 8) : "La columna ha d'estar entre 0 i 8";
+        assert (num >= 1 && num <= 9) : "El número a inserir ha d'estar entre 1 i 9";
+    	
     	if (board.isInitialNumber(row, col)) {
             return false;
         }
