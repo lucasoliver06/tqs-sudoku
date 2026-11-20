@@ -4,7 +4,12 @@ public class SudokuValidator {
     
     // El mètode principal que orquestra les tres comprovacions
     public boolean isValidMove(SudokuBoard board, int row, int col, int num) { 
-    	return false;
+    	if (board.isInitialNumber(row, col)) {
+            return false;
+        }
+        return checkRow(board, row, num) 
+            && checkCol(board, col, num) 
+            && checkBox(board, row, col, num);
     }
 
     // DISSENY PER CONTRACTE: Asserts per garantir que row/col/num estan dins del rang 0-8 i 1-9
