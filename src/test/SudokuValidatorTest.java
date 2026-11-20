@@ -35,9 +35,46 @@ class SudokuValidatorTest {
 
 	@Test
 	void testIsValidMove() {
-	    // Particions bàsiques (1 vàlida i 1 invàlida)
-	    assertTrue(validator.isValidMove(board, 0, 2, 4));
-	    assertFalse(validator.isValidMove(board, 0, 0, 1)); // Casella inicial fixa (hi ha un 5)
+
+	    // Particions equivalents i cobertura de condicions (&&)
+	    assertTrue(validator.isValidMove(board, 0, 2, 4));  // Vàlid: casella lliure i compleix les 3 regles
+	    assertFalse(validator.isValidMove(board, 0, 0, 1)); // Invàlid: casella inicial fixa
+	    assertFalse(validator.isValidMove(board, 0, 2, 7)); // Invàlid només per fila (el 7 és a 0,4)
+	    assertFalse(validator.isValidMove(board, 0, 3, 4)); // Invàlid només per columna (el 4 és a 7,3)
+	    assertFalse(validator.isValidMove(board, 0, 2, 6)); // Invàlid només per caixa (el 6 és a 1,0)
+
+	    // Valors límit i frontera de FILA
+	    assertTrue(validator.isValidMove(board, 0, 2, 1));
+	    assertTrue(validator.isValidMove(board, 8, 0, 1));
+
+	    assertThrows(AssertionError.class, () -> validator.isValidMove(board, -1, 0, 1),
+	        "Hauria de saltar l'assert de fila < 0");
+	    assertThrows(AssertionError.class, () -> validator.isValidMove(board, 9, 0, 1),
+	        "Hauria de saltar l'assert de fila > 8");
+
+	    // Valors límit i frontera de COLUMNA
+	    assertTrue(validator.isValidMove(board, 8, 0, 1));
+	    assertTrue(validator.isValidMove(board, 0, 8, 2));
+	    assertFalse(validator.isValidMove(board, 8, 8, 1)); // Cantonada (8,8) és fixa
+
+	    assertThrows(AssertionError.class, () -> validator.isValidMove(board, 0, -1, 1),
+	        "Hauria de saltar l'assert de columna < 0");
+	    assertThrows(AssertionError.class, () -> validator.isValidMove(board, 0, 9, 1),
+	        "Hauria de saltar l'assert de columna > 8");
+
+	    // Valors límit i frontera del NÚMERO
+	    assertTrue(validator.isValidMove(board, 0, 2, 1)); // Límit inferior vàlid
+	    assertTrue(validator.isValidMove(board, 0, 2, 4)); // Valor mig
+	    assertTrue(validator.isValidMove(board, 0, 6, 9)); // Límit superior vàlid
+
+	    assertThrows(AssertionError.class, () -> validator.isValidMove(board, 0, 2, 0),
+	        "Hauria de saltar l'assert de numero < 1");
+	    assertThrows(AssertionError.class, () -> validator.isValidMove(board, 0, 2, 10),
+	        "Hauria de saltar l'assert de numero > 9");
+
+	    // Frontera de TAULER null
+	    assertThrows(AssertionError.class, () -> validator.isValidMove(null, 0, 0, 1),
+	        "Hauria de saltar l'assert de tauler null");
 	}
 
 	@Test
