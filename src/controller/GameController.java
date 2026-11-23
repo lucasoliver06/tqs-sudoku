@@ -9,7 +9,11 @@ public class GameController {
     private SudokuView view;
     private SudokuValidator validator;
 
-    public GameController(SudokuBoard model, SudokuView view, SudokuValidator validator) { }
+    public GameController(SudokuBoard model, SudokuView view, SudokuValidator validator) {
+    	this.model = model;
+        this.view = view;
+        this.validator = validator;
+    }
 
     // Quan l'usuari clica un número a la pantalla
     public void handleUserInput(int row, int col, int num) {
