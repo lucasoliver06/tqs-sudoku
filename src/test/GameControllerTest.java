@@ -1,6 +1,7 @@
 package test;
 
 import static org.junit.jupiter.api.Assertions.*;
+import view.SudokuView;
 
 import org.junit.jupiter.api.Test;
 
@@ -26,4 +27,27 @@ class GameControllerTest {
 		fail("Not yet implemented");
 	}
 
+}
+
+class MockSudokuView implements SudokuView {
+
+    @Override
+    public void updateCell(int row, int col, int num) {
+
+    }
+
+    @Override
+    public void showError(String message) {
+
+    }
+
+    @Override
+    public void showVictoryScreen() {
+
+    }
+
+    @Override
+    public void resetBoard(int[][] initialGrid) {
+
+    }
 }
