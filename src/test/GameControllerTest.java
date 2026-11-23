@@ -1,13 +1,10 @@
 package test;
 
 import static org.junit.jupiter.api.Assertions.*;
-
+import static org.mockito.Mockito.*;
 import org.junit.jupiter.api.BeforeEach;
-
 import view.SudokuView;
-
 import org.junit.jupiter.api.Test;
-
 import model.*;
 import controller.*;
 
@@ -32,9 +29,10 @@ class GameControllerTest {
             {0, 0, 0, 0, 8, 0, 0, 7, 9}
         };
 
-        model = new SudokuBoard(testGrid);
-        mockView = new MockSudokuView();
-        validator = new SudokuValidator();
+     // Justificació Mockito: SudokuBoard encara l'està implementant el company
+        model = mock(SudokuBoard.class);
+        validator = mock(SudokuValidator.class);
+        mockView = new MockSudokuView(); // Mock manual (sense Mockito)
         controller = new GameController(model, mockView, validator);
     }
 
@@ -48,11 +46,53 @@ class GameControllerTest {
 
 	@Test
 	void testHandleUserInput() {
-		controller.handleUserInput(0,2,4);// Cas vàlid, (0,2) buit i 4 vàlid, ha d'actualitzar la vista
-		assertTrue(mockView.updateCellCalled);
+		//Path Coverage amb Mockito per SudokuBoard (està en procès d0implementació) + Mock Manual SudokuView
+		
+		// Camí 1: Rang vàlid + Moviment vàlid -> crida placeNumber() i updateCell()
+        when(validator.isValidMove(model, 0, 2, 4)).thenReturn(true);
+        controller.handleUserInput(0, 2, 4);
+        verify(model, times(1)).placeNumber(0, 2, 4);
+        assertTrue(mockView.updateCellCalled);
         assertFalse(mockView.showErrorCalled);
         
-        controller.handleUserInput(0, 0, 1);// Cas invàlid, (0,0) és casella inicial fixa, ha de mostrar error
+        // Camí 2: Rang vàlid + Moviment invàlid -> NO crida placeNumber(), crida showError()
+        when(validator.isValidMove(model, 0, 0, 1)).thenReturn(false);
+        controller.handleUserInput(0, 0, 1);
+        verify(model, never()).placeNumber(0, 0, 1);
+        assertFalse(mockView.updateCellCalled);
+        assertTrue(mockView.showErrorCalled);
+        
+     // Camí 3: Fora de rang -> NO crida al validador ni a placeNumber(), crida showError()
+        mockView.showErrorCalled = false;
+        controller.handleUserInput(-1, 0, 5);
+        verify(validator, never()).isValidMove(model, -1, 0, 5);
+        verify(model, never()).placeNumber(-1, 0, 5);
+        assertTrue(mockView.showErrorCalled);
+        
+     // 2. PAIRWISE TESTING I VALORS FRONTERA (row, col, num)
+        
+     // Cas 1: (Vàlid, Invàlid, Invàlid) -> error
+        mockView.showErrorCalled = false;
+        controller.handleUserInput(0, -1, 0);
+        assertTrue(mockView.showErrorCalled);
+
+        // Cas 2: (Invàlid, Vàlid, Invàlid) -> error
+        mockView.showErrorCalled = false;
+        controller.handleUserInput(9, 0, 10);
+        assertTrue(mockView.showErrorCalled);
+
+        // Cas 3: (Invàlid, Invàlid, Vàlid) -> error
+        mockView.showErrorCalled = false;
+        controller.handleUserInput(-1, 9, 5);
+        assertTrue(mockView.showErrorCalled);
+
+        // Cas 4: (Vàlid, Vàlid, Invàlid) -> error (fronteres inferior i superior de num)
+        mockView.showErrorCalled = false;
+        controller.handleUserInput(0, 2, 0);
+        assertTrue(mockView.showErrorCalled);
+
+        mockView.showErrorCalled = false;
+        controller.handleUserInput(0, 2, 10);
         assertTrue(mockView.showErrorCalled);
 	}
 
