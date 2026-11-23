@@ -17,12 +17,26 @@ public class GameController {
 
     // Quan l'usuari clica un número a la pantalla
     public void handleUserInput(int row, int col, int num) {
-    	if (validator.isValidMove(model, row, col, num)) {
+    	// Precondició / Invariant d'entrada (DbC)
+        assert(model != null && view != null && validator != null) : "Invariant violat: model, view i validator no poden ser null";
+
+        // 1. Validació de rangs d'entrada
+        if (row < 0 || row > 8 || col < 0 || col > 8 || num < 1 || num > 9) {
+            view.showError("Coordenades o número fora de rang.");
+            assert(model != null && view != null && validator != null) : "Invariant violat en sortir per error de rang";
+            return;
+        }
+
+        // 2. Comprovació de regles del Sudoku
+        if (validator.isValidMove(model, row, col, num)) {
             model.placeNumber(row, col, num);
             view.updateCell(row, col, num);
         } else {
             view.showError("Moviment invàlid.");
         }
+
+        // Postcondició / Invariant de sortida (DbC)
+        assert(model != null && view != null && validator != null) : "Invariant violat en sortir de handleUserInput";
     }
 
     public void handleClearCell(int row, int col) {  }
