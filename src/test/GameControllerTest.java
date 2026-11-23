@@ -1,11 +1,42 @@
 package test;
 
 import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.BeforeEach;
+
 import view.SudokuView;
 
 import org.junit.jupiter.api.Test;
 
+import model.*;
+import controller.*;
+
 class GameControllerTest {
+	
+	private SudokuBoard model;
+    private MockSudokuView mockView;
+    private SudokuValidator validator;
+    private GameController controller;
+	
+	@BeforeEach
+    void setUp() {
+        int[][] testGrid = new int[][] {
+            {5, 3, 0, 0, 7, 0, 0, 0, 0},
+            {6, 0, 0, 1, 9, 5, 0, 0, 0},
+            {0, 9, 8, 0, 0, 0, 0, 6, 0},
+            {8, 0, 0, 0, 6, 0, 0, 0, 3},
+            {4, 0, 0, 8, 0, 3, 0, 0, 1},
+            {7, 0, 0, 0, 2, 0, 0, 0, 6},
+            {0, 6, 0, 0, 0, 0, 2, 8, 0},
+            {0, 0, 0, 4, 1, 9, 0, 0, 5},
+            {0, 0, 0, 0, 8, 0, 0, 7, 9}
+        };
+
+        model = new SudokuBoard(testGrid);
+        mockView = new MockSudokuView();
+        validator = new SudokuValidator();
+        controller = new GameController(model, mockView, validator);
+    }
 
 	@Test
 	void testGameController() {
