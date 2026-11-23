@@ -63,6 +63,7 @@ class GameControllerTest {
         assertTrue(mockView.showErrorCalled);
         
      // Camí 3: Fora de rang -> NO crida al validador ni a placeNumber(), crida showError()
+        mockView.updateCellCalled = false;
         mockView.showErrorCalled = false;
         controller.handleUserInput(-1, 0, 5);
         verify(validator, never()).isValidMove(model, -1, 0, 5);
@@ -93,6 +94,11 @@ class GameControllerTest {
 
         mockView.showErrorCalled = false;
         controller.handleUserInput(0, 2, 10);
+        assertTrue(mockView.showErrorCalled);
+        
+     // Frontera superior de col aïllada (per cobrir Condition/Branch Coverage de col > 8)
+        mockView.showErrorCalled = false;
+        controller.handleUserInput(0, 9, 5);
         assertTrue(mockView.showErrorCalled);
 	}
 
