@@ -17,12 +17,27 @@ public class GameController {
 
     // Quan l'usuari clica un número a la pantalla
     public void handleUserInput(int row, int col, int num) {
-        // 1. validator.isValidMove(...)
-        // 2. Si és vàlid -> model.placeNumber(...) i view.updateCell(...)
-        // 3. Si és invàlid -> view.showError(...)
+    	if (validator.isValidMove(model, row, col, num)) {
+            model.placeNumber(row, col, num);
+            view.updateCell(row, col, num);
+        } else {
+            view.showError("Moviment invàlid.");
+        }
     }
 
     public void handleClearCell(int row, int col) {  }
     
     public void checkVictoryCondition() { }
+    
+    public SudokuBoard getModel() {
+    	return this.model;
+    }
+    
+    public SudokuView getView() {
+    	return this.view;
+    }
+    
+    public SudokuValidator getValidator() {
+    	return this.validator;
+    }
 }
