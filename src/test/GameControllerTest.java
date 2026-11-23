@@ -66,24 +66,29 @@ class GameControllerTest {
 }
 
 class MockSudokuView implements SudokuView {
+	
+	public boolean updateCellCalled = false;
+    public boolean showErrorCalled = false;
+    public boolean showVictoryCalled = false;
+    public boolean resetBoardCalled = false;
 
     @Override
     public void updateCell(int row, int col, int num) {
-
+    	this.updateCellCalled = true;
     }
 
     @Override
     public void showError(String message) {
-
+    	this.showErrorCalled = true;
     }
 
     @Override
     public void showVictoryScreen() {
-
+    	this.showVictoryCalled = true;
     }
 
     @Override
     public void resetBoard(int[][] initialGrid) {
-
+    	this.resetBoardCalled = true;
     }
 }
