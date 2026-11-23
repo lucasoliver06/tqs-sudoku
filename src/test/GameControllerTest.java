@@ -45,7 +45,12 @@ class GameControllerTest {
 
 	@Test
 	void testHandleUserInput() {
-		fail("Not yet implemented");
+		controller.handleUserInput(0,2,4);// Cas vàlid, (0,2) buit i 4 vàlid, ha d'actualitzar la vista
+		assertTrue(mockView.updateCellCalled);
+        assertFalse(mockView.showErrorCalled);
+        
+        controller.handleUserInput(0, 0, 1);// Cas invàlid, (0,0) és casella inicial fixa, ha de mostrar error
+        assertTrue(mockView.showErrorCalled);
 	}
 
 	@Test
