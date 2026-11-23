@@ -40,7 +40,17 @@ class GameControllerTest {
 
 	@Test
 	void testGameController() {
-		fail("Not yet implemented");
+		// Cas vàlid: tots els paràmetres correctes
+	    assertDoesNotThrow(() -> new GameController(model, mockView, validator));
+
+	    // Fronteres invàlides: dependències null
+	    assertThrows(AssertionError.class, () -> new GameController(null, mockView, validator),
+	        "Hauria de saltar l'assert si el model és null");
+	    assertThrows(AssertionError.class, () -> new GameController(model, null, validator),
+	        "Hauria de saltar l'assert si la vista és null");
+	    assertThrows(AssertionError.class, () -> new GameController(model, mockView, null),
+	        "Hauria de saltar l'assert si el validador és null");
+	}
 	}
 
 	@Test
