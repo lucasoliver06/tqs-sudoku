@@ -56,6 +56,7 @@ class GameControllerTest {
         assertFalse(mockView.showErrorCalled);
         
         // Camí 2: Rang vàlid + Moviment invàlid -> NO crida placeNumber(), crida showError()
+        mockView.updateCellCalled = false;
         when(validator.isValidMove(model, 0, 0, 1)).thenReturn(false);
         controller.handleUserInput(0, 0, 1);
         verify(model, never()).placeNumber(0, 0, 1);
@@ -63,7 +64,6 @@ class GameControllerTest {
         assertTrue(mockView.showErrorCalled);
         
      // Camí 3: Fora de rang -> NO crida al validador ni a placeNumber(), crida showError()
-        mockView.updateCellCalled = false;
         mockView.showErrorCalled = false;
         controller.handleUserInput(-1, 0, 5);
         verify(validator, never()).isValidMove(model, -1, 0, 5);
