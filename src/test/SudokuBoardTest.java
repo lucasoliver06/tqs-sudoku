@@ -107,7 +107,23 @@ class SudokuBoardTest {
 
 	@Test
 	void testClearCell() {
-		fail("Not yet implemented");
+		int[][] initialGrid = new int[9][9];
+	    initialGrid[0][0] = 5;
+
+	    SudokuBoard board = new SudokuBoard(initialGrid);
+
+	    // CAS 1: Esborrar una casella editable
+	    board.placeNumber(1, 1, 7);
+	    board.clearCell(1, 1);
+	    assertEquals(0, board.getNumber(1, 1));
+
+	    // CAS 2: Intentar esborrar una casella fixa
+	    board.clearCell(0, 0);
+	    assertEquals(5, board.getNumber(0, 0));
+
+	    // CAS 3: Esborrar una casella que ja esta buida
+	    board.clearCell(2, 2);
+	    assertEquals(0, board.getNumber(2, 2));
 	}
 
 	@Test
