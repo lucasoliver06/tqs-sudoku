@@ -77,6 +77,32 @@ class SudokuBoardTest {
 	    // CAS 3: No permetre modificar una casella fixa   
 	    assertFalse(board.placeNumber(0, 0, 8));
 	    assertEquals(5, board.getNumber(0, 0));
+	    
+	    // CAS 4: Valor minim valid
+	    assertTrue(board.placeNumber(1, 1, 1));
+	    assertEquals(1, board.getNumber(1, 1));
+
+	    // CAS 5: Valor maxim valid
+	    assertTrue(board.placeNumber(1, 2, 9));
+	    assertEquals(9, board.getNumber(1, 2));
+
+	    // CAS 6: Numero inferior al minim
+	    assertThrows(IllegalArgumentException.class, () -> board.placeNumber(1, 3, 0));
+	    assertThrows(IllegalArgumentException.class, () -> board.placeNumber(1, 3, -1));
+
+	    // CAS 7: Numero superior al maxim
+	    assertThrows(IllegalArgumentException.class, () -> board.placeNumber(1, 3, 10));
+
+	    // CAS 8: Fila fora dels limits
+	    assertThrows(IllegalArgumentException.class, () -> board.placeNumber(-1, 1, 5));
+	    assertThrows(IllegalArgumentException.class, () -> board.placeNumber(9, 1, 5));
+
+	    // CAS 9: Columna fora dels limits
+	    assertThrows(IllegalArgumentException.class, () -> board.placeNumber(1, -1, 5));
+	    assertThrows(IllegalArgumentException.class, () -> board.placeNumber(1, 9, 5));
+
+	    // CAS 10: Comprovar que els errors no modifiquen la graella
+	    assertEquals(0, board.getNumber(1, 3));
 	}
 
 	@Test
