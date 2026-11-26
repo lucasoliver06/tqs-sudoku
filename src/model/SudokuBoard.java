@@ -22,13 +22,23 @@ public class SudokuBoard {
     // Precondició: row i col entre 0 i 8. num entre 1 i 9.
     public boolean placeNumber(int row, int col, int num) {
     	
+    	// PRECONDICIONS
+    	
+    	if (row < 0 || row > 8 || col < 0 || col > 8) {
+            throw new IllegalArgumentException("Coordenades fora dels límits");
+        }
+    	
+    	if (num < 1 || num > 9) {
+            throw new IllegalArgumentException("El número ha d'estar entre 1 i 9");
+        }
+    	
     	// No es poden modificar les caselles inicials
     	if(initialGrid[row][col] != 0) {
     		return false;
     	}
     	
     	grid[row][col] = num;
-    	return true;
+    	return true;    	
     }
     
     // Precondició: row i col entre 0 i 8.
