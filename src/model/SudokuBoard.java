@@ -43,7 +43,9 @@ public class SudokuBoard {
     
     // Precondició: row i col entre 0 i 8.
     public void clearCell(int row, int col) {
-    	
+    	if(initialGrid[row][col] == 0) {
+    		grid[row][col] = 0;
+    	}
     }
     
     public int getNumber(int row, int col) {
