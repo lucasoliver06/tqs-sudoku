@@ -6,26 +6,6 @@ public class SudokuBoard {
 
     public SudokuBoard(int[][] initialSetup) {
     	
-    	// PRECONDICIONS
-    	
-    	if(initialSetup == null || initialSetup.length != 9) {
-    		throw new IllegalArgumentException("La graella ha de tenir 9 files i no pot ser null");
-    	}
-    	
-    	for(int row = 0; row < 9; row++) {
-    		if(initialSetup[row] == null || initialSetup[row].length != 9) {
-    			throw new IllegalArgumentException("Cada fila ha de tenir 9 columnes");
-    		}
-    		
-    		for(int col = 0; col < 9; col++) {
-    			int value = initialSetup[row][col];
-    			
-    			if(value < 0 || value > 9) {
-    				throw new IllegalArgumentException("Els números han d'estar entre 0 i 9");
-    			}
-    		}
-    	}
-    	
     	// Inicialització de les dues matrius
     	
     	grid = new int[9][9];
@@ -38,10 +18,7 @@ public class SudokuBoard {
     			grid[row][col] = initialSetup[row][col];
     			initialGrid[row][col] = initialSetup[row][col];
     		}
-    	}
-    	
-    	// POSTCONDICIONS
-    	
+    	}    	
     }
 
     // Precondició: row i col entre 0 i 8. num entre 1 i 9.
