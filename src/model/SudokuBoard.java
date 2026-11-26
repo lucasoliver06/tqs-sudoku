@@ -7,12 +7,10 @@ public class SudokuBoard {
     public SudokuBoard(int[][] initialSetup) {
     	
     	// Inicialització de les dues matrius
-    	
     	grid = new int[9][9];
     	initialGrid = new int[9][9];
     	
     	// Còpia independent de la graella inicial
-    	
     	for(int row = 0; row < 9; row++) {
     		for(int col = 0; col < 9; col++) {
     			grid[row][col] = initialSetup[row][col];
@@ -23,7 +21,14 @@ public class SudokuBoard {
 
     // Precondició: row i col entre 0 i 8. num entre 1 i 9.
     public boolean placeNumber(int row, int col, int num) {
-    	return false;
+    	
+    	// No es poden modificar les caselles inicials
+    	if(initialGrid[row][col] != 0) {
+    		return false;
+    	}
+    	
+    	grid[row][col] = num;
+    	return true;
     }
     
     // Precondició: row i col entre 0 i 8.
