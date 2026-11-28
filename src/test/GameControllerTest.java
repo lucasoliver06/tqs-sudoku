@@ -147,8 +147,8 @@ class GameControllerTest {
 
         // Frontera superior de col (col > 8) -> ERROR INTENCIONAT (8 és vàlid, hauria de ser 9)
         mockView.showErrorCalled = false;
-        controller.handleClearCell(0, 8);
-        verify(model, never()).clearCell(0, 8);
+        controller.handleClearCell(0, 9);
+        verify(model, never()).clearCell(0, 9);
         assertTrue(mockView.showErrorCalled);
 	}
 
