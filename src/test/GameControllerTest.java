@@ -104,7 +104,12 @@ class GameControllerTest {
 
 	@Test
 	void testHandleClearCell() {
-		fail("Not yet implemented");
+		mockView.updateCellCalled = false;
+        mockView.showErrorCalled = false;
+        controller.handleClearCell(0, 0);
+        verify(model, times(1)).clearCell(0, 0);
+        assertTrue(mockView.updateCellCalled);
+        assertFalse(mockView.showErrorCalled);
 	}
 
 	@Test
