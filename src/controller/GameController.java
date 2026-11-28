@@ -39,9 +39,23 @@ public class GameController {
         assert(model != null && view != null && validator != null) : "Invariant violat en sortir de handleUserInput";
     }
 
-    public void handleClearCell(int row, int col) {  
-    	model.clearCell(row, col);
+    public void handleClearCell(int row, int col) {
+        // Precondició / Invariant d'entrada (DbC)
+        assert(model != null && view != null && validator != null) : "Invariant violat: model, view i validator no poden ser null";
+
+        // 1. Validació de rangs d'entrada
+        if (row < 0 || row > 8 || col < 0 || col > 8) {
+            view.showError("Coordenades fora de rang.");
+            assert(model != null && view != null && validator != null) : "Invariant violat en sortir per error de rang";
+            return;
+        }
+
+        // 2. Esborrat de la cel·la al model i actualització de la vista (0 = buida)
+        model.clearCell(row, col);
         view.updateCell(row, col, 0);
+
+        // Postcondició / Invariant de sortida (DbC)
+        assert(model != null && view != null && validator != null) : "Invariant violat en sortir de handleClearCell";
     }
     
     public void checkVictoryCondition() { }
