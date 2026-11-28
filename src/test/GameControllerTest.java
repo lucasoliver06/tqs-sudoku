@@ -104,12 +104,52 @@ class GameControllerTest {
 
 	@Test
 	void testHandleClearCell() {
-		mockView.updateCellCalled = false;
+		// ========================================
+        // 1. PATH COVERAGE AMB MOCKITO + MOCK MANUAL (MockSudokuView)
+
+        // Camí 1: Coordenades vàlides (fronteres 0,0 i 8,8) -> crida clearCell() i updateCell(0)
+        mockView.updateCellCalled = false;
         mockView.showErrorCalled = false;
         controller.handleClearCell(0, 0);
         verify(model, times(1)).clearCell(0, 0);
         assertTrue(mockView.updateCellCalled);
         assertFalse(mockView.showErrorCalled);
+
+        mockView.updateCellCalled = false;
+        mockView.showErrorCalled = false;
+        controller.handleClearCell(8, 8);
+        verify(model, times(1)).clearCell(8, 8);
+        assertTrue(mockView.updateCellCalled);
+        assertFalse(mockView.showErrorCalled);
+
+        // Camí 2: Coordenades fora de rang -> no crida clearCell() ni updateCell(), crida showError()
+        mockView.updateCellCalled = false;
+        mockView.showErrorCalled = false;
+        controller.handleClearCell(-1, 0);
+        verify(model, never()).clearCell(-1, 0);
+        assertFalse(mockView.updateCellCalled);
+        assertTrue(mockView.showErrorCalled);
+
+        // =========================================
+        // 2. VALORS FRONTERA I CONDITION/BRANCH COVERAGE (row, col)
+
+        // Frontera superior de row (row > 8)
+        mockView.showErrorCalled = false;
+        controller.handleClearCell(9, 0);
+        verify(model, never()).clearCell(9, 0);
+        assertTrue(mockView.showErrorCalled);
+
+        // Frontera inferior de col (col < 0)
+        mockView.showErrorCalled = false;
+        controller.handleClearCell(0, -1);
+        verify(model, never()).clearCell(0, -1);
+        assertTrue(mockView.showErrorCalled);
+
+        // Frontera superior de col (col > 8) -> ERROR INTENCIONAT (8 és vàlid, hauria de ser 9)
+        mockView.showErrorCalled = false;
+        controller.handleClearCell(0, 8);
+        verify(model, never()).clearCell(0, 8);
+        assertTrue(mockView.showErrorCalled);
 	}
 
 	@Test
