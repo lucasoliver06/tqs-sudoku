@@ -35,42 +35,42 @@ class SudokuBoardTest {
 
 	    SudokuBoard board = new SudokuBoard(initialGrid);
 
-	    // CAS 1: Posar un numero en una casella buida	    
+	    // Posar un numero en una casella buida	    
 	    assertTrue(board.placeNumber(0, 1, 3));
 	    assertEquals(3, board.getNumber(0, 1));
 
-	    // CAS 2: Posar un numero en una altra casella buida
+	    // Posar un numero en una altra casella buida
 	    assertTrue(board.placeNumber(4, 4, 7));
 	    assertEquals(7, board.getNumber(4, 4));
 
-	    // CAS 3: No permetre modificar una casella fixa   
+	    // No permetre modificar una casella fixa   
 	    assertFalse(board.placeNumber(0, 0, 8));
 	    assertEquals(5, board.getNumber(0, 0));
 	    
-	    // CAS 4: Valor minim valid
+	    // Valor minim valid
 	    assertTrue(board.placeNumber(1, 1, 1));
 	    assertEquals(1, board.getNumber(1, 1));
 
-	    // CAS 5: Valor maxim valid
+	    // Valor maxim valid
 	    assertTrue(board.placeNumber(1, 2, 9));
 	    assertEquals(9, board.getNumber(1, 2));
 
-	    // CAS 6: Numero inferior al minim
+	    // Numero inferior al minim
 	    assertThrows(IllegalArgumentException.class, () -> board.placeNumber(1, 3, 0));
 	    assertThrows(IllegalArgumentException.class, () -> board.placeNumber(1, 3, -1));
 
-	    // CAS 7: Numero superior al maxim
+	    // Numero superior al maxim
 	    assertThrows(IllegalArgumentException.class, () -> board.placeNumber(1, 3, 10));
 
-	    // CAS 8: Fila fora dels limits
+	    // Fila fora dels limits
 	    assertThrows(IllegalArgumentException.class, () -> board.placeNumber(-1, 1, 5));
 	    assertThrows(IllegalArgumentException.class, () -> board.placeNumber(9, 1, 5));
 
-	    // CAS 9: Columna fora dels limits
+	    // Columna fora dels limits
 	    assertThrows(IllegalArgumentException.class, () -> board.placeNumber(1, -1, 5));
 	    assertThrows(IllegalArgumentException.class, () -> board.placeNumber(1, 9, 5));
 
-	    // CAS 10: Comprovar que els errors no modifiquen la graella
+	    // Comprovar que els errors no modifiquen la graella
 	    assertEquals(0, board.getNumber(1, 3));
 	}
 
@@ -180,16 +180,10 @@ class SudokuBoardTest {
 	    assertEquals(5, board.getNumber(0, 0));
 	}
 
+
 	@Test
 	void testIsSolved() {
 	
-	    // PARTICIONS D'EQUIVALENCIA
-	
-	    // Sudoku buit
-	    SudokuBoard emptyBoard = new SudokuBoard(new int[9][9]);
-	    assertFalse(emptyBoard.isSolved());
-	
-	    // Sudoku complet i correcte
 	    int[][] solvedGrid = {
 	        {5, 3, 4, 6, 7, 8, 9, 1, 2},
 	        {6, 7, 2, 1, 9, 5, 3, 4, 8},
@@ -202,12 +196,134 @@ class SudokuBoardTest {
 	        {3, 4, 5, 2, 8, 6, 1, 7, 9}
 	    };
 	
+	    // PARTICIONS D'EQUIVALENCIA
+	
+	    // Sudoku complet i correcte
 	    SudokuBoard solvedBoard = new SudokuBoard(solvedGrid);
 	    assertTrue(solvedBoard.isSolved());
 	
+	    // Sudoku completament buit
+	    SudokuBoard emptyBoard = new SudokuBoard(new int[9][9]);
+	    assertFalse(emptyBoard.isSolved());
+	
 	    // Sudoku incomplet
 	    solvedGrid[4][4] = 0;
-	    SudokuBoard incompleteBoard = new SudokuBoard(solvedGrid);
-	    assertFalse(incompleteBoard.isSolved());
+	    assertFalse(new SudokuBoard(solvedGrid).isSolved());
+	    solvedGrid[4][4] = 5;
+	
+	
+	    // VALORS FRONTERA
+	
+	    // 0 caselles ocupades
+	    SudokuBoard board = new SudokuBoard(new int[9][9]);
+	    assertFalse(board.isSolved());
+	
+	    // 1 casella ocupada
+	    board.placeNumber(0, 0, 5);
+	    assertFalse(board.isSolved());
+	
+	    // 79 caselles ocupades
+	    solvedGrid[8][7] = 0;
+	    solvedGrid[8][8] = 0;
+	    assertFalse(new SudokuBoard(solvedGrid).isSolved());
+	
+	    // 80 caselles ocupades
+	    solvedGrid[8][7] = 7;
+	    assertFalse(new SudokuBoard(solvedGrid).isSolved());
+	
+	    // 81 caselles ocupades
+	    solvedGrid[8][8] = 9;
+	    assertTrue(new SudokuBoard(solvedGrid).isSolved());
+	
+	
+	    // COBERTURA DE BUCLES IMBRICATS
+	
+	    // Casella buida a la primera posicio
+	    solvedGrid[0][0] = 0;
+	    assertFalse(new SudokuBoard(solvedGrid).isSolved());
+	    solvedGrid[0][0] = 5;
+	
+	    // Casella buida a la segona posicio
+	    solvedGrid[0][1] = 0;
+	    assertFalse(new SudokuBoard(solvedGrid).isSolved());
+	    solvedGrid[0][1] = 3;
+	
+	    // Casella buida a la segona fila
+	    solvedGrid[1][0] = 0;
+	    assertFalse(new SudokuBoard(solvedGrid).isSolved());
+	    solvedGrid[1][0] = 6;
+	
+	    // Casella buida a la posicio central
+	    solvedGrid[4][4] = 0;
+	    assertFalse(new SudokuBoard(solvedGrid).isSolved());
+	    solvedGrid[4][4] = 5;
+	
+	    // Casella buida a l'ultima posicio
+	    solvedGrid[8][8] = 0;
+	    assertFalse(new SudokuBoard(solvedGrid).isSolved());
+	    solvedGrid[8][8] = 9;
+	
+	
+	    // SUDOKUS COMPLETS INCORRECTES
+	
+	    // Numeros repetits en una fila
+	    solvedGrid[0][0] = 3;
+	    assertFalse(new SudokuBoard(solvedGrid).isSolved());
+	    solvedGrid[0][0] = 5;
+	
+	    // Numeros repetits en una columna
+	    solvedGrid[0][0] = 6;
+	    assertFalse(new SudokuBoard(solvedGrid).isSolved());
+	    solvedGrid[0][0] = 5;
+	
+	    // Files i columnes correctes, pero blocs incorrectes
+	    int[] temp = solvedGrid[0];
+	    solvedGrid[0] = solvedGrid[3];
+	    solvedGrid[3] = temp;
+	
+	    assertFalse(new SudokuBoard(solvedGrid).isSolved());
+	
+	    temp = solvedGrid[0];
+	    solvedGrid[0] = solvedGrid[3];
+	    solvedGrid[3] = temp;
+	
+	
+	    // VALORS FORA DEL DOMINI
+	
+	    // Numero inferior al minim
+	    solvedGrid[0][0] = -1;
+	    assertFalse(new SudokuBoard(solvedGrid).isSolved());
+	
+	    // Numero superior al maxim
+	    solvedGrid[0][0] = 10;
+	    assertFalse(new SudokuBoard(solvedGrid).isSolved());
+	    solvedGrid[0][0] = 5;
+	
+	
+	    // CASOS ESPECIALS I POSTCONDICIONS
+	
+	    // Completar l'ultima casella
+	    solvedGrid[8][8] = 0;
+	    SudokuBoard lastCellBoard = new SudokuBoard(solvedGrid);
+	
+	    assertFalse(lastCellBoard.isSolved());
+	
+	    lastCellBoard.placeNumber(8, 8, 9);
+	    assertTrue(lastCellBoard.isSolved());
+	
+	    // Esborrar una casella d'un Sudoku resolt
+	    lastCellBoard.clearCell(8, 8);
+	    assertFalse(lastCellBoard.isSolved());
+	
+	    // Comprovar que isSolved no modifica la graella
+	    assertTrue(solvedBoard.isSolved());
+	
+	    for (int row = 0; row < 9; row++) {
+	        for (int col = 0; col < 9; col++) {
+	            assertEquals(solvedGrid[row][col], row == 8 && col == 8 ? 0 : solvedBoard.getNumber(row, col));
+	        }
+	    }
+	
+	    assertEquals(9, solvedBoard.getNumber(8, 8));
 	}
 }
