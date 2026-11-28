@@ -39,7 +39,10 @@ public class GameController {
         assert(model != null && view != null && validator != null) : "Invariant violat en sortir de handleUserInput";
     }
 
-    public void handleClearCell(int row, int col) {  }
+    public void handleClearCell(int row, int col) {  
+    	model.clearCell(row, col);
+        view.updateCell(row, col, 0);
+    }
     
     public void checkVictoryCondition() { }
     
