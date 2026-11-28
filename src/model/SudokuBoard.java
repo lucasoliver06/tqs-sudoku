@@ -23,7 +23,6 @@ public class SudokuBoard {
     public boolean placeNumber(int row, int col, int num) {
     	
     	// PRECONDICIONS
-    	
     	if (row < 0 || row > 8 || col < 0 || col > 8) {
             throw new IllegalArgumentException("Coordenades fora dels límits");
         }
@@ -43,6 +42,12 @@ public class SudokuBoard {
     
     // Precondició: row i col entre 0 i 8.
     public void clearCell(int row, int col) {
+    	
+    	// PRECONDICIONS
+    	if (row < 0 || row > 8 || col < 0 || col > 8) {
+    		throw new IllegalArgumentException("Coordenades fora dels limits");
+    	}
+    	
     	if(initialGrid[row][col] == 0) {
     		grid[row][col] = 0;
     	}
