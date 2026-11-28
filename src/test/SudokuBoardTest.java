@@ -76,24 +76,110 @@ class SudokuBoardTest {
 
 	@Test
 	void testClearCell() {
-		int[][] initialGrid = new int[9][9];
+	
+	    int[][] initialGrid = new int[9][9];
 	    initialGrid[0][0] = 5;
-
+	
 	    SudokuBoard board = new SudokuBoard(initialGrid);
-
-	    // CAS 1: Esborrar una casella editable
-	    board.placeNumber(1, 1, 7);
-	    board.clearCell(1, 1);
-	    assertEquals(0, board.getNumber(1, 1));
-
-	    // CAS 2: Intentar esborrar una casella fixa
+	
+	    // PARTICIONS D'EQUIVALENCIA VALIDES
+	
+	    // Casella editable ocupada
+	    board.placeNumber(4, 4, 7);
+	    board.clearCell(4, 4);
+	    assertEquals(0, board.getNumber(4, 4));
+	
+	    // Casella fixa
 	    board.clearCell(0, 0);
 	    assertEquals(5, board.getNumber(0, 0));
-
-	    // CAS 3: Esborrar una casella que ja esta buida
+	
+	    // Casella editable buida
 	    board.clearCell(2, 2);
 	    assertEquals(0, board.getNumber(2, 2));
+	
+	
+	    // VALORS FRONTERA VALIDS
+	
+	    // Fila minima (0)
+	    board.placeNumber(0, 4, 3);
+	    board.clearCell(0, 4);
+	    assertEquals(0, board.getNumber(0, 4));
+	
+	    // Fila minima + 1 (1)
+	    board.placeNumber(1, 4, 3);
+	    board.clearCell(1, 4);
+	    assertEquals(0, board.getNumber(1, 4));
+	
+	    // Fila maxima - 1 (7)
+	    board.placeNumber(7, 4, 3);
+	    board.clearCell(7, 4);
+	    assertEquals(0, board.getNumber(7, 4));
+	
+	    // Fila maxima (8)
+	    board.placeNumber(8, 4, 3);
+	    board.clearCell(8, 4);
+	    assertEquals(0, board.getNumber(8, 4));
+	
+	    // Columna minima (0)
+	    board.placeNumber(4, 0, 3);
+	    board.clearCell(4, 0);
+	    assertEquals(0, board.getNumber(4, 0));
+	
+	    // Columna minima + 1 (1)
+	    board.placeNumber(4, 1, 3);
+	    board.clearCell(4, 1);
+	    assertEquals(0, board.getNumber(4, 1));
+	
+	    // Columna maxima - 1 (7)
+	    board.placeNumber(4, 7, 3);
+	    board.clearCell(4, 7);
+	    assertEquals(0, board.getNumber(4, 7));
+	
+	    // Columna maxima (8)
+	    board.placeNumber(4, 8, 3);
+	    board.clearCell(4, 8);
+	    assertEquals(0, board.getNumber(4, 8));
+	
+	
+	    // PARTICIONS INVALIDES I VALORS FRONTERA INVALIDS
+	
+	    // Fila inferior al minim (-1)
+	    assertThrows(IllegalArgumentException.class,
+	        () -> board.clearCell(-1, 4));
+	
+	    // Fila superior al maxim (9)
+	    assertThrows(IllegalArgumentException.class,
+	        () -> board.clearCell(9, 4));
+	
+	    // Columna inferior al minim (-1)
+	    assertThrows(IllegalArgumentException.class,
+	        () -> board.clearCell(4, -1));
+	
+	    // Columna superior al maxim (9)
+	    assertThrows(IllegalArgumentException.class,
+	        () -> board.clearCell(4, 9));
+	
+	
+	    // CASOS ESPECIALS I POSTCONDICIONS
+	
+	    // Esborrar dues vegades la mateixa casella
+	    board.placeNumber(3, 3, 6);
+	    board.clearCell(3, 3);
+	    board.clearCell(3, 3);
+	    assertEquals(0, board.getNumber(3, 3));
+	
+	    // No modificar altres caselles
+	    board.placeNumber(5, 5, 8);
+	    board.placeNumber(5, 6, 9);
+	    board.clearCell(5, 5);
+	
+	    assertEquals(0, board.getNumber(5, 5));
+	    assertEquals(9, board.getNumber(5, 6));
+	
+	    // La casella fixa continua intacta
+	    assertEquals(5, board.getNumber(0, 0));
 	}
+
 
 	@Test
 	void testGetNumber() {
