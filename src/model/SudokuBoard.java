@@ -19,7 +19,6 @@ public class SudokuBoard {
     	}    	
     }
 
-    // Precondició: row i col entre 0 i 8. num entre 1 i 9.
     public boolean placeNumber(int row, int col, int num) {
     	
     	// PRECONDICIONS
@@ -40,7 +39,6 @@ public class SudokuBoard {
     	return true;    	
     }
     
-    // Precondició: row i col entre 0 i 8.
     public void clearCell(int row, int col) {
     	
     	// PRECONDICIONS
@@ -58,6 +56,14 @@ public class SudokuBoard {
     }
     
     public boolean isSolved() {
-    	return false;
+    	for (int row = 0; row < 9; row++) {
+            for (int col = 0; col < 9; col++) {
+                if (grid[row][col] == 0) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
     }
 }
