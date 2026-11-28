@@ -55,15 +55,42 @@ public class SudokuBoard {
     	return grid[row][col];
     }
     
-    public boolean isSolved() {
-    	for (int row = 0; row < 9; row++) {
-            for (int col = 0; col < 9; col++) {
-                if (grid[row][col] == 0) {
-                    return false;
-                }
-            }
-        }
 
-        return true;
-    }
+	public boolean isSolved() {
+	
+	    for (int row = 0; row < 9; row++) {
+	
+	        boolean[] rowNumbers = new boolean[10];
+	        boolean[] colNumbers = new boolean[10];
+	        boolean[] boxNumbers = new boolean[10];
+	
+	        for (int col = 0; col < 9; col++) {
+	
+	            int rowValue = grid[row][col];
+	            int colValue = grid[col][row];
+	
+	            int boxRow = (row / 3) * 3 + col / 3;
+	            int boxCol = (row % 3) * 3 + col % 3;
+	
+	            int boxValue = grid[boxRow][boxCol];
+	
+	            // Comprovar que els numeros siguin valids
+	            if (rowValue < 1 || rowValue > 9 || colValue < 1 || colValue > 9 || boxValue < 1 || boxValue > 9) {
+	                return false;
+	            }
+	
+	            // Comprovar numeros repetits
+	            if (rowNumbers[rowValue] || colNumbers[colValue] || boxNumbers[boxValue]) {
+	                return false;
+	            }
+	
+	            rowNumbers[rowValue] = true;
+	            colNumbers[colValue] = true;
+	            boxNumbers[boxValue] = true;
+	        }
+	    }
+	
+	    return true;
+	}
+
 }
