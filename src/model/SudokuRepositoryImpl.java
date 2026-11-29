@@ -1,5 +1,9 @@
 package model;
 
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class SudokuRepositoryImpl implements SudokuRepository {
@@ -20,6 +24,14 @@ public class SudokuRepositoryImpl implements SudokuRepository {
 	    if (difficultyLevel == null) {
 	        return null;
 	    }
+	    
+	    Path saveFile = saveDir.resolve("save_" + difficultyLevel + ".txt");
+        if (Files.exists(saveFile)) {
+            int[][] savedGrid = loadFromFile(saveFile);
+            if (savedGrid != null) {
+                return savedGrid;
+            }
+        }
 	
 	    switch (difficultyLevel) {
 	
@@ -68,7 +80,40 @@ public class SudokuRepositoryImpl implements SudokuRepository {
 	}
 
     @Override
-    public boolean saveGame(String userId, int[][] currentGrid) {
-        return false;
+    public boolean saveGame(String difficultyLevel, int[][] currentGrid) {
+    	try {
+            Files.createDirectories(saveDir);
+            Path saveFile = saveDir.resolve("save_" + difficultyLevel + ".txt");
+
+            try (BufferedWriter writer = Files.newBufferedWriter(saveFile)) {
+                for (int row = 0; row < 9; row++) {
+                    for (int col = 0; col < 9; col++) {
+                        writer.write(String.valueOf(currentGrid[row][col]));
+                        if (col < 8) {
+                            writer.write(" ");
+                        }
+                    }
+                    writer.newLine();
+                }
+            }
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
+    }
+    
+    private int[][] loadFromFile(Path file) {
+        int[][] grid = new int[9][9];
+        try (BufferedReader reader = Files.newBufferedReader(file)) {
+            for (int row = 0; row < 9; row++) {
+                String[] tokens = reader.readLine().trim().split("\\s+");
+                for (int col = 0; col < 9; col++) {
+                    grid[row][col] = Integer.parseInt(tokens[col]);
+                }
+            }
+            return grid;
+        } catch (IOException | NumberFormatException e) {
+            return null;
+        }
     }
 }
