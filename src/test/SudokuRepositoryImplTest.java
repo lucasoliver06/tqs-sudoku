@@ -96,12 +96,34 @@ class SudokuRepositoryImplTest {
 	
 	@Test
     void testSaveGame() {
-        // Test bàsic: guardar una partida vàlida i comprovar que es carrega
-        int[][] grid = repository.loadBoard("Facil");
+		int[][] grid = repository.loadBoard("Facil");
         grid[0][3] = 6;
 
+        // Partició vàlida: guardar i carregar
         assertTrue(repository.saveGame("Facil", grid));
-        int[][] loaded = repository.loadBoard("Facil");
-        assertEquals(6, loaded[0][3]);
+        assertEquals(6, repository.loadBoard("Facil")[0][3]);
+
+        // Sobreescriure la partida guardada de la mateixa dificultat
+        grid[0][3] = 2;
+        assertTrue(repository.saveGame("Facil", grid));
+        assertEquals(2, repository.loadBoard("Facil")[0][3]);
+
+        // Dificultats invàlides
+        assertFalse(repository.saveGame(null, grid));
+        assertFalse(repository.saveGame("", grid));
+        assertFalse(repository.saveGame("Expert", grid));
+
+        // Graelles invàlides (null i dimensions incorrectes)
+        assertFalse(repository.saveGame("Facil", null));
+        assertFalse(repository.saveGame("Facil", new int[8][9]));
+
+        // Valors frontera fora de domini (< 0 i > 9)
+        int[][] invalidLowGrid = new int[9][9];
+        invalidLowGrid[0][0] = -1;
+        assertFalse(repository.saveGame("Facil", invalidLowGrid));
+
+        int[][] invalidHighGrid = new int[9][9];
+        invalidHighGrid[0][0] = 10;
+        assertFalse(repository.saveGame("Facil", invalidHighGrid));
     }
 }
