@@ -243,13 +243,39 @@ class GameControllerTest {
 	
 	@Test
     void testSaveCurrentGame() {
-        // Test bàsic: dificultat vàlida i guardat correcte
+        // PATH COVERAGE I VALORS FRONTERA AMB MOCKITO (SudokuRepository) + MOCK MANUAL
+
+        // Dificultat vàlida i repositori guarda correctament -> retorna true, NO mostra error
         mockView.showErrorCalled = false;
         when(repository.saveGame(eq("EASY"), any(int[][].class))).thenReturn(true);
-
         assertTrue(controller.saveCurrentGame("EASY"));
         verify(repository, times(1)).saveGame(eq("EASY"), any(int[][].class));
         assertFalse(mockView.showErrorCalled);
+
+        // Dificultat invàlida (null, buida o espais) -> NO crida repositori, mostra error, retorna false
+        reset(repository);
+        mockView.showErrorCalled = false;
+        assertFalse(controller.saveCurrentGame(null));
+        verify(repository, never()).saveGame(any(), any());
+        assertTrue(mockView.showErrorCalled);
+
+        mockView.showErrorCalled = false;
+        assertFalse(controller.saveCurrentGame(""));
+        verify(repository, never()).saveGame(any(), any());
+        assertTrue(mockView.showErrorCalled);
+
+        mockView.showErrorCalled = false;
+        assertFalse(controller.saveCurrentGame("   "));
+        verify(repository, never()).saveGame(any(), any());
+        assertTrue(mockView.showErrorCalled);
+
+        // Dificultat vàlida però repositori falla (false) -> mostra error i retorna false
+        reset(repository);
+        mockView.showErrorCalled = false;
+        when(repository.saveGame(eq("HARD"), any(int[][].class))).thenReturn(false);
+        assertFalse(controller.saveCurrentGame("HARD"));
+        verify(repository, times(1)).saveGame(eq("HARD"), any(int[][].class));
+        assertTrue(mockView.showErrorCalled);
     }
 
 }
