@@ -17,18 +17,6 @@ class GameControllerTest {
 	
 	@BeforeEach
     void setUp() {
-        int[][] testGrid = new int[][] {
-            {5, 3, 0, 0, 7, 0, 0, 0, 0},
-            {6, 0, 0, 1, 9, 5, 0, 0, 0},
-            {0, 9, 8, 0, 0, 0, 0, 6, 0},
-            {8, 0, 0, 0, 6, 0, 0, 0, 3},
-            {4, 0, 0, 8, 0, 3, 0, 0, 1},
-            {7, 0, 0, 0, 2, 0, 0, 0, 6},
-            {0, 6, 0, 0, 0, 0, 2, 8, 0},
-            {0, 0, 0, 4, 1, 9, 0, 0, 5},
-            {0, 0, 0, 0, 8, 0, 0, 7, 9}
-        };
-
      // Justificació Mockito: SudokuBoard encara l'està implementant el company
         model = mock(SudokuBoard.class);
         validator = mock(SudokuValidator.class);
@@ -143,7 +131,7 @@ class GameControllerTest {
         verify(model, never()).clearCell(0, -1);
         assertTrue(mockView.showErrorCalled);
 
-        // Frontera superior de col (col > 8) -> ERROR INTENCIONAT (8 és vàlid, hauria de ser 9)
+        // Frontera superior de col (col > 8) -> ERROR DETECTAT (8 és vàlid, hauria de ser 9)
         mockView.showErrorCalled = false;
         controller.handleClearCell(0, 9);
         verify(model, never()).clearCell(0, 9);
