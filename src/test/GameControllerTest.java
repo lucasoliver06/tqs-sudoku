@@ -239,6 +239,30 @@ class GameControllerTest {
         verify(repository, times(1)).loadBoard("HARD");
         assertFalse(mockView.resetBoardCalled);
         assertTrue(mockView.showErrorCalled);
+        
+     // Partida guardada existent -> carrega tauler inicial i restaura els números de l'usuari com a editables
+        reset(repository);
+        mockView.resetBoardCalled = false;
+        mockView.updateCellCalled = false;
+        mockView.showErrorCalled = false;
+
+        int[][] initialGrid = new int[9][9];
+        initialGrid[0][0] = 5; // Pista fixa
+
+        int[][] savedGrid = new int[9][9];
+        savedGrid[0][0] = 5;   // Pista fixa
+        savedGrid[0][1] = 3;   // Número posat per l'usuari
+
+        when(repository.loadBoard("Facil")).thenReturn(initialGrid);
+        when(repository.loadSavedGame("Facil")).thenReturn(savedGrid);
+
+        controller.startNewGame("Facil");
+
+        assertTrue(mockView.resetBoardCalled);
+        assertTrue(mockView.updateCellCalled);
+        assertTrue(controller.getModel().isInitialNumber(0, 0));
+        assertFalse(controller.getModel().isInitialNumber(0, 1));
+        assertEquals(3, controller.getModel().getNumber(0, 1));
     }
 	
 	@Test

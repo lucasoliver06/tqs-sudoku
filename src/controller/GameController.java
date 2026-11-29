@@ -42,6 +42,22 @@ public class GameController {
 
         this.model = new SudokuBoard(newGrid);
         view.resetBoard(newGrid);
+        
+        this.model = new SudokuBoard(newGrid);
+        view.resetBoard(newGrid);
+
+        // 3. Si hi ha una partida guardada, restaurem només les caselles editables
+        int[][] savedGrid = repository.loadSavedGame(difficulty);
+        if (savedGrid != null) {
+            for (int row = 0; row < 9; row++) {
+                for (int col = 0; col < 9; col++) {
+                    if (savedGrid[row][col] != 0 && newGrid[row][col] == 0) {
+                        this.model.placeNumber(row, col, savedGrid[row][col]);
+                        view.updateCell(row, col, savedGrid[row][col]);
+                    }
+                }
+            }
+        }
 
         // Postcondició / Invariant de sortida (DbC)
         assert(model != null && view != null && validator != null && repository != null)
