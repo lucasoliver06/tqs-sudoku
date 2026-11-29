@@ -115,6 +115,11 @@ public class GameController {
         assert(model != null && view != null && validator != null) : "Invariant violat en sortir de checkVictoryCondition";
     }
     
+    public boolean saveCurrentGame(String difficulty) {
+        // Pendent d'implementació
+        return false;
+    }
+    
     public SudokuBoard getModel() {
     	return this.model;
     }

@@ -240,6 +240,17 @@ class GameControllerTest {
         assertFalse(mockView.resetBoardCalled);
         assertTrue(mockView.showErrorCalled);
     }
+	
+	@Test
+    void testSaveCurrentGame() {
+        // Test bàsic: dificultat vàlida i guardat correcte
+        mockView.showErrorCalled = false;
+        when(repository.saveGame(eq("EASY"), any(int[][].class))).thenReturn(true);
+
+        assertTrue(controller.saveCurrentGame("EASY"));
+        verify(repository, times(1)).saveGame(eq("EASY"), any(int[][].class));
+        assertFalse(mockView.showErrorCalled);
+    }
 
 }
 
