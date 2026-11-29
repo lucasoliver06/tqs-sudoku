@@ -24,7 +24,7 @@ public class GameController {
             : "Invariant violat: les dependències del controlador no poden ser null";
 
         // 1. Validació de dificultat
-        if (difficulty == null || difficulty.isEmpty()) {
+        if (difficulty == null || difficulty.isBlank()) {
             view.showError("Dificultat invàlida.");
             assert(model != null && view != null && validator != null && repository != null)
                 : "Invariant violat en sortir per dificultat invàlida";
