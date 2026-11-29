@@ -23,10 +23,7 @@ public class SudokuRepositoryImpl implements SudokuRepository {
 	
 	    if (difficultyLevel == null) {
 	        return null;
-	    }
-	    
-	    Path saveFile = saveDir.resolve("save_" + difficultyLevel + ".txt");
-        
+	    }        
 	
 	    switch (difficultyLevel) {
 	

@@ -42,9 +42,6 @@ public class GameController {
 
         this.model = new SudokuBoard(newGrid);
         view.resetBoard(newGrid);
-        
-        this.model = new SudokuBoard(newGrid);
-        view.resetBoard(newGrid);
 
         // 3. Si hi ha una partida guardada, restaurem només les caselles editables
         int[][] savedGrid = repository.loadSavedGame(difficulty);
