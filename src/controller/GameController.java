@@ -59,9 +59,15 @@ public class GameController {
     }
     
     public void checkVictoryCondition() {
+        // Precondició / Invariant d'entrada (DbC)
+        assert(model != null && view != null && validator != null) : "Invariant violat: model, view i validator no poden ser null";
+
         if (model.isSolved()) {
             view.showVictoryScreen();
         }
+
+        // Postcondició / Invariant de sortida (DbC)
+        assert(model != null && view != null && validator != null) : "Invariant violat en sortir de checkVictoryCondition";
     }
     
     public SudokuBoard getModel() {
