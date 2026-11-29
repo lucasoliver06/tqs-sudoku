@@ -152,13 +152,21 @@ class GameControllerTest {
 
 	@Test
 	void testCheckVictoryCondition() {
+		// PATH COVERAGE I DECISION COVERAGE AMB MOCKITO + MOCK MANUAL (MockSudokuView)
+
+		// Tauler resolt (true) -> crida isSolved() i mostra pantalla de victòria
 		mockView.showVictoryCalled = false;
 		when(model.isSolved()).thenReturn(true);
-
 		controller.checkVictoryCondition();
-
 		verify(model, times(1)).isSolved();
 		assertTrue(mockView.showVictoryCalled);
+
+		// Tauler NO resolt (false) -> crida isSolved() i NO mostra pantalla de victòria
+		mockView.showVictoryCalled = false;
+		when(model.isSolved()).thenReturn(false);
+		controller.checkVictoryCondition();
+		verify(model, times(1)).isSolved();
+		assertFalse(mockView.showVictoryCalled);
 	}
 
 }
