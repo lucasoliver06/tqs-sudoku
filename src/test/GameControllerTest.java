@@ -6,7 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import view.SudokuView;
 import org.junit.jupiter.api.Test;
 import model.*;
-import controller.*;
+import controller.*;	
 
 class GameControllerTest {
 	
@@ -40,6 +40,7 @@ class GameControllerTest {
 		
 		// Camí 1: Rang vàlid + Moviment vàlid -> crida placeNumber() i updateCell()
         when(validator.isValidMove(model, 0, 2, 4)).thenReturn(true);
+        when(model.placeNumber(0, 2, 4)).thenReturn(true);
         controller.handleUserInput(0, 2, 4);
         verify(model, times(1)).placeNumber(0, 2, 4);
         assertTrue(mockView.updateCellCalled);
@@ -90,6 +91,38 @@ class GameControllerTest {
         mockView.showErrorCalled = false;
         controller.handleUserInput(0, 9, 5);
         assertTrue(mockView.showErrorCalled);
+        
+
+	    // MOVIMENT REBUTJAT PEL MODEL
+	
+	    mockView.updateCellCalled = false;
+	    mockView.showErrorCalled = false;
+
+	    when(validator.isValidMove(model, 2, 2, 5)).thenReturn(true);
+	    when(model.placeNumber(2, 2, 5)).thenReturn(false);
+
+	    controller.handleUserInput(2, 2, 5);
+	
+	    assertFalse(mockView.updateCellCalled);
+	    assertTrue(mockView.showErrorCalled);
+	
+	
+	    // SUDOKU COMPLETAT DESPRES D'UN MOVIMENT
+	
+	    mockView.updateCellCalled = false;
+	    mockView.showErrorCalled = false;
+	    mockView.showVictoryCalled = false;
+	
+	    when(validator.isValidMove(model, 8, 8, 9)).thenReturn(true);
+	    when(model.placeNumber(8, 8, 9)).thenReturn(true);
+	    when(model.isSolved()).thenReturn(true);
+	
+	    controller.handleUserInput(8, 8, 9);
+	
+	    assertTrue(mockView.updateCellCalled);
+	    assertFalse(mockView.showErrorCalled);
+	    assertTrue(mockView.showVictoryCalled);
+
 	}
 
 	@Test
