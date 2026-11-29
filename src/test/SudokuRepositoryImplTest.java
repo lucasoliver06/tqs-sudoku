@@ -96,7 +96,7 @@ class SudokuRepositoryImplTest {
 	
 	@Test
     void testSaveGame() {
-		int[][] grid = repository.loadSavedGame("Facil");
+		int[][] grid = repository.loadBoard("Facil");
         grid[0][3] = 6;
 
         // Partició vàlida: guardar i carregar
