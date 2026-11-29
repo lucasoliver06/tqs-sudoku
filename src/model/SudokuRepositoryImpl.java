@@ -81,6 +81,10 @@ public class SudokuRepositoryImpl implements SudokuRepository {
 
     @Override
     public boolean saveGame(String difficultyLevel, int[][] currentGrid) {
+    	if (!isValidDifficulty(difficultyLevel) || !isValidGrid(currentGrid)) {
+            return false;
+        }
+    	
     	try {
             Files.createDirectories(saveDir);
             Path saveFile = saveDir.resolve("save_" + difficultyLevel + ".txt");
@@ -115,5 +119,23 @@ public class SudokuRepositoryImpl implements SudokuRepository {
         } catch (IOException | NumberFormatException e) {
             return null;
         }
+    }
+    
+    private boolean isValidDifficulty(String difficultyLevel) {
+        return "Facil".equals(difficultyLevel)
+            || "Mitjana".equals(difficultyLevel)
+            || "Dificil".equals(difficultyLevel);
+    }
+
+    private boolean isValidGrid(int[][] grid) {
+        if (grid == null || grid.length != 9) {
+            return false;
+        }
+        for (int[] row : grid) {
+            if (row == null || row.length != 9) {
+                return false;
+            }
+        }
+        return true;
     }
 }
