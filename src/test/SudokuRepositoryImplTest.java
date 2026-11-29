@@ -15,14 +15,77 @@ class SudokuRepositoryImplTest {
         repository = new SudokuRepositoryImpl();
     }
 
-    @Test
-    void testLoadBoard() {
-
-        // PARTICIO D'EQUIVALENCIA VALIDA
-        int[][] board = repository.loadBoard("Facil");
-
-        assertNotNull(board);
-        assertEquals(9, board.length);
-        assertEquals(9, board[0].length);
-    }
+	@Test
+	void testLoadBoard() {
+	
+	    // PARTICIONS D'EQUIVALENCIA VALIDES
+	    int[][] easy = repository.loadBoard("Facil");
+	    int[][] medium = repository.loadBoard("Mitjana");
+	    int[][] hard = repository.loadBoard("Dificil");
+	
+	    assertNotNull(easy);
+	    assertNotNull(medium);
+	    assertNotNull(hard);
+	
+	    // DIMENSIONS I DOMINI DELS VALORS
+	    int[][][] boards = {easy, medium, hard};
+	
+	    for (int[][] board : boards) {
+	
+	        assertEquals(9, board.length);
+	
+	        for (int[] row : board) {
+	
+	            assertEquals(9, row.length);
+	
+	            for (int value : row) {
+	                assertTrue(value >= 0 && value <= 9);
+	            }
+	        }
+	    }
+	
+	    // DIFERENTS NIVELLS DE DIFICULTAT
+	    int easyClues = 0;
+	    int mediumClues = 0;
+	    int hardClues = 0;
+	
+	    for (int row = 0; row < 9; row++) {
+	        for (int col = 0; col < 9; col++) {
+	
+	            if (easy[row][col] != 0) {
+	                easyClues++;
+	            }
+	
+	            if (medium[row][col] != 0) {
+	                mediumClues++;
+	            }
+	
+	            if (hard[row][col] != 0) {
+	                hardClues++;
+	            }
+	        }
+	    }
+	
+	    assertTrue(easyClues > mediumClues);
+	    assertTrue(mediumClues > hardClues);
+	    assertTrue(hardClues > 0);
+	    assertTrue(easyClues < 81);
+	
+	    // PARTICIONS D'EQUIVALENCIA INVALIDES
+	    assertNull(repository.loadBoard("Expert"));
+	    assertNull(repository.loadBoard(""));
+	    assertNull(repository.loadBoard(" "));
+	    assertNull(repository.loadBoard(null));
+	
+	    // CAS ESPECIAL: INDEPENDENCIA DELS TAULERS
+	    int[][] first = repository.loadBoard("Facil");
+	    int original = first[0][0];
+	
+	    first[0][0] = (original + 1) % 10;
+	
+	    int[][] second = repository.loadBoard("Facil");
+	
+	    assertNotSame(first, second);
+	    assertEquals(original, second[0][0]);
+	}
 }
