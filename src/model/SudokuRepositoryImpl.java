@@ -135,6 +135,11 @@ public class SudokuRepositoryImpl implements SudokuRepository {
             if (row == null || row.length != 9) {
                 return false;
             }
+            for (int value : row) {
+                if (value < 0 || value > 9) {
+                    return false;
+                }
+            }
         }
         return true;
     }
