@@ -19,8 +19,25 @@ public class GameController {
     }
 
     public void startNewGame(String difficulty) {
+    	// Validar la dificultat
+        if (difficulty == null || difficulty.isBlank()) {
+            view.showError("Dificultat invalida.");
+            return;
+        }
+
+        // Carregar la graella del repositori
         int[][] newGrid = repository.loadBoard(difficulty);
+
+        // Comprovar que existeix una graella
+        if (newGrid == null) {
+            view.showError("No s'ha pogut carregar el Sudoku.");
+            return;
+        }
+
+        // Crear el nou model
         this.model = new SudokuBoard(newGrid);
+
+        // Actualitzar la vista
         view.resetBoard(newGrid);
     }
 
