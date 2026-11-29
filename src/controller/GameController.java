@@ -116,8 +116,13 @@ public class GameController {
     }
     
     public boolean saveCurrentGame(String difficulty) {
-        // Pendent d'implementació
-        return false;
+        int[][] currentGrid = new int[9][9];
+        for (int row = 0; row < 9; row++) {
+            for (int col = 0; col < 9; col++) {
+                currentGrid[row][col] = model.getNumber(row, col);
+            }
+        }
+        return repository.saveGame(difficulty, currentGrid);
     }
     
     public SudokuBoard getModel() {
