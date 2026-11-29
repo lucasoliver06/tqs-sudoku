@@ -163,6 +163,7 @@ class GameControllerTest {
 
 		// Tauler NO resolt (false) -> crida isSolved() i NO mostra pantalla de victòria
 		mockView.showVictoryCalled = false;
+		reset(model);
 		when(model.isSolved()).thenReturn(false);
 		controller.checkVictoryCondition();
 		verify(model, times(1)).isSolved();
