@@ -26,12 +26,7 @@ public class SudokuRepositoryImpl implements SudokuRepository {
 	    }
 	    
 	    Path saveFile = saveDir.resolve("save_" + difficultyLevel + ".txt");
-        if (Files.exists(saveFile)) {
-            int[][] savedGrid = loadFromFile(saveFile);
-            if (savedGrid != null) {
-                return savedGrid;
-            }
-        }
+        
 	
 	    switch (difficultyLevel) {
 	
@@ -142,5 +137,18 @@ public class SudokuRepositoryImpl implements SudokuRepository {
             }
         }
         return true;
+    }
+    
+    @Override
+    public int[][] loadSavedGame(String difficultyLevel) {
+        if (!isValidDifficulty(difficultyLevel)) {
+            return null;
+        }
+
+        Path saveFile = saveDir.resolve("save_" + difficultyLevel + ".txt");
+        if (Files.exists(saveFile)) {
+            return loadFromFile(saveFile);
+        }
+        return null;
     }
 }

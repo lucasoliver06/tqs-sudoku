@@ -96,17 +96,20 @@ class SudokuRepositoryImplTest {
 	
 	@Test
     void testSaveGame() {
-		int[][] grid = repository.loadBoard("Facil");
+		int[][] grid = repository.loadSavedGame("Facil");
         grid[0][3] = 6;
 
         // Partició vàlida: guardar i carregar
         assertTrue(repository.saveGame("Facil", grid));
-        assertEquals(6, repository.loadBoard("Facil")[0][3]);
+        assertEquals(6, repository.loadSavedGame("Facil")[0][3]);
 
         // Sobreescriure la partida guardada de la mateixa dificultat
         grid[0][3] = 2;
         assertTrue(repository.saveGame("Facil", grid));
-        assertEquals(2, repository.loadBoard("Facil")[0][3]);
+        assertEquals(2, repository.loadSavedGame("Facil")[0][3]);
+        
+        // Sense partida guardada retorna null
+        assertNull(repository.loadSavedGame("Dificil"));
 
         // Dificultats invàlides
         assertFalse(repository.saveGame(null, grid));
