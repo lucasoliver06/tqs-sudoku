@@ -79,36 +79,54 @@ class SudokuValidatorTest {
 
 	@Test
 	void testCheckRow() {
-		
-		//Particions equivalents
-		assertTrue(validator.checkRow(board, 0, 4));
-		assertTrue(validator.checkRow(board, 4, 5));
-		assertFalse(validator.checkRow(board, 0, 3));
-		assertFalse(validator.checkRow(board, 4, 4));
-		
-		//Valors límit i frontera espai tauler
-		assertTrue(validator.checkRow(board, 0, 2));
-		assertTrue(validator.checkRow(board, 8, 2));
-
-		// Fronteres invàlides amb assertThrows
-		assertThrows(AssertionError.class, () -> validator.checkRow(board, -1, 2), 
-		    "Hauria de saltar l'assert de fila < 0");
-
-		assertThrows(AssertionError.class, () -> validator.checkRow(board, 9, 2), 
-		    "Hauria de saltar l'assert de fila > 8");
-
-		// Valors límit i frontera numero a insertar
-		assertTrue(validator.checkRow(board, 0, 1)); // Límit inferior vàlid
-		assertTrue(validator.checkRow(board, 0, 4)); // Valor mig
-		assertTrue(validator.checkRow(board, 0, 9)); // Límit superior vàlid
-
-		// Fronteres invàlides amb assertThrows
-		assertThrows(AssertionError.class, () -> validator.checkRow(board, 0, 0), 
-		    "Hauria de saltar l'assert de numero < 1");
-
-		assertThrows(AssertionError.class, () -> validator.checkRow(board, 0, 10), 
-		    "Hauria de saltar l'assert de numero > 9");
-
+	
+	    // DATA-DRIVEN TESTING
+	    // Fila, numero, resultat esperat (1 = true, 0 = false)
+	
+	    int[][] testCases = {
+	
+	        // Particions d'equivalencia
+	        {0, 4, 1},
+	        {4, 5, 1},
+	        {0, 3, 0},
+	        {4, 4, 0},
+	
+	        // Valors frontera valids de fila
+	        {0, 2, 1},
+	        {1, 2, 1},
+	        {7, 2, 1},
+	        {8, 2, 1},
+	
+	        // Valors frontera valids del numero
+	        {0, 1, 1},
+	        {0, 2, 1},
+	        {0, 8, 1},
+	        {0, 9, 1}
+	    };
+	
+	    for (int[] data : testCases) {
+	
+	        assertEquals(
+	            data[2] == 1,
+	            validator.checkRow(board, data[0], data[1]),
+	            "Fila: " + data[0] + ", numero: " + data[1]
+	        );
+	    }
+	
+	    // PARTICIONS I FRONTERES INVALIDES
+	
+	    int[][] invalidCases = {
+	        {-1, 2},
+	        {9, 2},
+	        {0, 0},
+	        {0, 10}
+	    };
+	
+	    for (int[] data : invalidCases) {
+	
+	        assertThrows(AssertionError.class,
+	            () -> validator.checkRow(board, data[0], data[1]));
+	    }
 	}
 
 	@Test
