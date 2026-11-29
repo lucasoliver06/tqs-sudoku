@@ -8,11 +8,17 @@ public class GameController {
     private SudokuBoard model;
     private SudokuView view;
     private SudokuValidator validator;
+    private SudokuRepository repository;
 
     public GameController(SudokuBoard model, SudokuView view, SudokuValidator validator) {
     	this.model = model;
         this.view = view;
         this.validator = validator;
+        this.repository = repository;
+    }
+
+    public void startNewGame(String difficulty) {
+        // Pendent d'implementació
     }
 
     // Quan l'usuari clica un número a la pantalla
@@ -72,6 +78,10 @@ public class GameController {
     
     public SudokuBoard getModel() {
     	return this.model;
+    }
+
+    public SudokuRepository getRepository() {
+        return this.repository;
     }
     
     public SudokuView getView() {
