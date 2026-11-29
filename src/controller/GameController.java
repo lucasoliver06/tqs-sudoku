@@ -137,7 +137,10 @@ public class GameController {
         }
 
         boolean saved = repository.saveGame(difficulty, currentGrid);
-
+        if (!saved) {
+            view.showError("No s'ha pogut guardar la partida.");
+        }
+        
         // Postcondició / Invariant de sortida (DbC)
         assert(model != null && view != null && validator != null && repository != null)
             : "Invariant violat en sortir de saveCurrentGame";
