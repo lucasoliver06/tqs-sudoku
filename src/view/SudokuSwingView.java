@@ -34,10 +34,12 @@ public class SudokuSwingView extends JFrame implements SudokuView {
         );
 
         JButton newGameButton = new JButton("Nova partida");
+        JButton saveGameButton = new JButton("Guardar partida");
 
         topPanel.add(new JLabel("Dificultat:"));
         topPanel.add(difficulty);
         topPanel.add(newGameButton);
+        topPanel.add(saveGameButton);
 
         add(topPanel, BorderLayout.NORTH);
 
@@ -126,6 +128,22 @@ public class SudokuSwingView extends JFrame implements SudokuView {
                 controller.startNewGame(
                     (String) difficulty.getSelectedItem()
                 );
+            }
+        });
+        
+     // Guardar la partida actual
+        saveGameButton.addActionListener(e -> {
+            if (controller != null) {
+                String selectedDifficulty = (String) difficulty.getSelectedItem();
+                boolean saved = controller.saveCurrentGame(selectedDifficulty);
+                if (saved) {
+                    JOptionPane.showMessageDialog(
+                        this,
+                        "Partida guardada correctament (" + selectedDifficulty + ").",
+                        "Guardar partida",
+                        JOptionPane.INFORMATION_MESSAGE
+                    );
+                }
             }
         });
     }

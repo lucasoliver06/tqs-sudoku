@@ -15,9 +15,8 @@ public class Main {
 
         SwingUtilities.invokeLater(() -> {
 
-            // REPOSITORI
-            SudokuRepository repository =
-                new SudokuRepositoryImpl();
+            // Repositori real amb guardat en fitxer per dificultat
+            SudokuRepository repository = new SudokuRepositoryImpl();
 
             // MODEL
             SudokuBoard model = new SudokuBoard(
@@ -34,7 +33,7 @@ public class Main {
                 model, view, validator, repository
             );
 
-            // Connectar vista i controlador
+            // Connectar la vista amb el controlador
             view.setController(controller);
 
             // Iniciar la primera partida
