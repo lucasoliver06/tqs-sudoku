@@ -58,7 +58,11 @@ public class GameController {
         assert(model != null && view != null && validator != null) : "Invariant violat en sortir de handleClearCell";
     }
     
-    public void checkVictoryCondition() { }
+    public void checkVictoryCondition() {
+        if (model.isSolved()) {
+            view.showVictoryScreen();
+        }
+    }
     
     public SudokuBoard getModel() {
     	return this.model;
