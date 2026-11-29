@@ -12,11 +12,17 @@ class SudokuRepositoryImplTest {
 
     @BeforeEach
     void setUp() {
-        fail("Not yet implemented.");
+        repository = new SudokuRepositoryImpl();
     }
 
     @Test
     void testLoadBoard() {
-    	fail("Not yet implemented.");
+
+        // PARTICIO D'EQUIVALENCIA VALIDA
+        int[][] board = repository.loadBoard("Facil");
+
+        assertNotNull(board);
+        assertEquals(9, board.length);
+        assertEquals(9, board[0].length);
     }
 }
