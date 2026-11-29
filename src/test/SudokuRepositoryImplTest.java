@@ -3,16 +3,21 @@ package test;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import java.nio.file.Path;
+import org.junit.jupiter.api.io.TempDir;
 
 import model.SudokuRepositoryImpl;
 
 class SudokuRepositoryImplTest {
 
+    @TempDir
+    Path tempDir;
+
     private SudokuRepositoryImpl repository;
 
     @BeforeEach
     void setUp() {
-        repository = new SudokuRepositoryImpl();
+        repository = new SudokuRepositoryImpl(tempDir);
     }
 
 	@Test
@@ -88,4 +93,15 @@ class SudokuRepositoryImplTest {
 	    assertNotSame(first, second);
 	    assertEquals(original, second[0][0]);
 	}
+	
+	@Test
+    void testSaveGame() {
+        // Test bàsic: guardar una partida vàlida i comprovar que es carrega
+        int[][] grid = repository.loadBoard("Facil");
+        grid[0][3] = 6;
+
+        assertTrue(repository.saveGame("Facil", grid));
+        int[][] loaded = repository.loadBoard("Facil");
+        assertEquals(6, loaded[0][3]);
+    }
 }

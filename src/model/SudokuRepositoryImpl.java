@@ -1,6 +1,18 @@
 package model;
 
+import java.nio.file.Path;
+
 public class SudokuRepositoryImpl implements SudokuRepository {
+	
+	private final Path saveDir;
+
+    public SudokuRepositoryImpl() {
+        this(Path.of("saves"));
+    }
+
+    public SudokuRepositoryImpl(Path saveDir) {
+        this.saveDir = saveDir;
+    }
 
 	@Override
 	public int[][] loadBoard(String difficultyLevel) {
