@@ -18,7 +18,9 @@ public class GameController {
     }
 
     public void startNewGame(String difficulty) {
-        // Pendent d'implementació
+        int[][] newGrid = repository.loadBoard(difficulty);
+        this.model = new SudokuBoard(newGrid);
+        view.resetBoard(newGrid);
     }
 
     // Quan l'usuari clica un número a la pantalla
