@@ -162,16 +162,51 @@ class GameControllerTest {
 
 	@Test
 	void testStartNewGame() {
-    // Test bàsic: dificultat vàlida -> carrega tauler i reseteja la vista
-    int[][] newGrid = new int[9][9];
-    mockView.resetBoardCalled = false;
-    when(repository.loadBoard("EASY")).thenReturn(newGrid);
+        // PATH COVERAGE I VALORS FRONTERA AMB MOCKITO (SudokuRepository) + MOCK MANUAL
 
-    controller.startNewGame("EASY");
+        // Dificultat vàlida i repositori retorna graella -> actualitza model i vista
+        int[][] newGrid = new int[9][9];
+        mockView.resetBoardCalled = false;
+        mockView.showErrorCalled = false;
+        when(repository.loadBoard("EASY")).thenReturn(newGrid);
 
-    verify(repository, times(1)).loadBoard("EASY");
-    assertTrue(mockView.resetBoardCalled);
-}
+        controller.startNewGame("EASY");
+
+        verify(repository, times(1)).loadBoard("EASY");
+        assertTrue(mockView.resetBoardCalled);
+        assertFalse(mockView.showErrorCalled);
+
+        // Dificultat invàlida (null, buida o només espais)
+        reset(repository);
+        mockView.resetBoardCalled = false;
+        mockView.showErrorCalled = false;
+        controller.startNewGame(null);
+        verify(repository, never()).loadBoard(any());
+        assertFalse(mockView.resetBoardCalled);
+        assertTrue(mockView.showErrorCalled);
+
+        mockView.showErrorCalled = false;
+        controller.startNewGame("");
+        verify(repository, never()).loadBoard(any());
+        assertTrue(mockView.showErrorCalled);
+
+        mockView.showErrorCalled = false;
+        controller.startNewGame("   ");
+        verify(repository, never()).loadBoard(any());
+        assertTrue(mockView.showErrorCalled);
+
+        // Dificultat vàlida però repositori retorna null -> mostra error i NO reseteja vista
+        reset(repository);
+        mockView.resetBoardCalled = false;
+        mockView.showErrorCalled = false;
+        when(repository.loadBoard("HARD")).thenReturn(null);
+
+        controller.startNewGame("HARD");
+
+        verify(repository, times(1)).loadBoard("HARD");
+        assertFalse(mockView.resetBoardCalled);
+        assertTrue(mockView.showErrorCalled);
+    }
 
 }
 
