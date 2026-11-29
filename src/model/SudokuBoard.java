@@ -93,7 +93,6 @@ public class SudokuBoard {
 	}
 	
 	public boolean isInitialNumber(int row, int col) {
-		return false;
+		return initialGrid[row][col] != 0;
 	}
-
 }
