@@ -327,12 +327,13 @@ class SudokuBoardTest {
 	    assertEquals(9, solvedBoard.getNumber(8, 8));
 	}
 	
-
+	
 	@Test
 	void testIsInitialNumber() {
 	
 	    int[][] initialGrid = new int[9][9];
 	    initialGrid[0][0] = 5;
+	    initialGrid[8][8] = 9;
 	
 	    SudokuBoard board = new SudokuBoard(initialGrid);
 	
@@ -347,5 +348,75 @@ class SudokuBoardTest {
 	    // Casella ocupada per l'usuari
 	    board.placeNumber(4, 4, 7);
 	    assertFalse(board.isInitialNumber(4, 4));
+	
+	
+	    // VALORS FRONTERA VALIDS
+	
+	    // Fila minima (0)
+	    assertFalse(board.isInitialNumber(0, 4));
+	
+	    // Fila minima + 1 (1)
+	    assertFalse(board.isInitialNumber(1, 4));
+	
+	    // Fila maxima - 1 (7)
+	    assertFalse(board.isInitialNumber(7, 4));
+	
+	    // Fila maxima (8)
+	    assertFalse(board.isInitialNumber(8, 4));
+	
+	    // Columna minima (0)
+	    assertFalse(board.isInitialNumber(4, 0));
+	
+	    // Columna minima + 1 (1)
+	    assertFalse(board.isInitialNumber(4, 1));
+	
+	    // Columna maxima - 1 (7)
+	    assertFalse(board.isInitialNumber(4, 7));
+	
+	    // Columna maxima (8)
+	    assertFalse(board.isInitialNumber(4, 8));
+	
+	    // Cantonades amb numeros inicials
+	    assertTrue(board.isInitialNumber(0, 0));
+	    assertTrue(board.isInitialNumber(8, 8));
+	
+	
+	    // PARTICIONS INVALIDES I VALORS FRONTERA INVALIDS
+	
+	    // Fila inferior al minim (-1)
+	    assertThrows(IllegalArgumentException.class,
+	        () -> board.isInitialNumber(-1, 4));
+	
+	    // Fila superior al maxim (9)
+	    assertThrows(IllegalArgumentException.class,
+	        () -> board.isInitialNumber(9, 4));
+	
+	    // Columna inferior al minim (-1)
+	    assertThrows(IllegalArgumentException.class,
+	        () -> board.isInitialNumber(4, -1));
+	
+	    // Columna superior al maxim (9)
+	    assertThrows(IllegalArgumentException.class,
+	        () -> board.isInitialNumber(4, 9));
+	
+	
+	    // CASOS ESPECIALS I POSTCONDICIONS
+	
+	    // Intentar modificar una casella fixa
+	    assertFalse(board.placeNumber(0, 0, 8));
+	    assertTrue(board.isInitialNumber(0, 0));
+	
+	    // Intentar esborrar una casella fixa
+	    board.clearCell(0, 0);
+	    assertTrue(board.isInitialNumber(0, 0));
+	
+	    // Esborrar una casella editable
+	    board.clearCell(4, 4);
+	    assertFalse(board.isInitialNumber(4, 4));
+	
+	    // Comprovar que la consulta no modifica el tauler
+	    assertEquals(5, board.getNumber(0, 0));
+	    assertEquals(0, board.getNumber(4, 4));
+	    assertEquals(9, board.getNumber(8, 8));
 	}
 }
