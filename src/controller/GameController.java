@@ -19,26 +19,33 @@ public class GameController {
     }
 
     public void startNewGame(String difficulty) {
-    	// Validar la dificultat
-        if (difficulty == null || difficulty.isBlank()) {
-            view.showError("Dificultat invalida.");
+    	// Precondició / Invariant d'entrada (DbC)
+        assert(model != null && view != null && validator != null && repository != null)
+            : "Invariant violat: les dependències del controlador no poden ser null";
+
+        // 1. Validació de dificultat
+        if (difficulty == null || difficulty.isEmpty()) {
+            view.showError("Dificultat invàlida.");
+            assert(model != null && view != null && validator != null && repository != null)
+                : "Invariant violat en sortir per dificultat invàlida";
             return;
         }
 
-        // Carregar la graella del repositori
+        // 2. Càrrega del tauler des del repositori
         int[][] newGrid = repository.loadBoard(difficulty);
-
-        // Comprovar que existeix una graella
         if (newGrid == null) {
-            view.showError("No s'ha pogut carregar el Sudoku.");
+            view.showError("No s'ha pogut carregar el tauler.");
+            assert(model != null && view != null && validator != null && repository != null)
+                : "Invariant violat en sortir per error de càrrega";
             return;
         }
 
-        // Crear el nou model
         this.model = new SudokuBoard(newGrid);
-
-        // Actualitzar la vista
         view.resetBoard(newGrid);
+
+        // Postcondició / Invariant de sortida (DbC)
+        assert(model != null && view != null && validator != null && repository != null)
+            : "Invariant violat en sortir de startNewGame";
     }
 
     // Quan l'usuari clica un número a la pantalla
