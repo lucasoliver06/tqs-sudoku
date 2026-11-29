@@ -10,6 +10,7 @@ public class GameController {
     private SudokuView view;
     private SudokuValidator validator;
     private SudokuRepository repository;
+    private String currentDifficulty;
 
     public GameController(SudokuBoard model, SudokuView view, SudokuValidator validator, SudokuRepository repository) {
     	this.model = model;
@@ -41,6 +42,7 @@ public class GameController {
         }
 
         this.model = new SudokuBoard(newGrid);
+        this.currentDifficulty = difficulty;
         view.resetBoard(newGrid);
 
         // 3. Si hi ha una partida guardada, restaurem només les caselles editables
@@ -128,37 +130,42 @@ public class GameController {
         assert(model != null && view != null && validator != null) : "Invariant violat en sortir de checkVictoryCondition";
     }
     
-    public boolean saveCurrentGame(String difficulty) {
-    	// Precondició / Invariant d'entrada (DbC)
-        assert(model != null && view != null && validator != null && repository != null)
-            : "Invariant violat: les dependències del controlador no poden ser null";
-
-        // 1. Validació de dificultat
-        if (difficulty == null || difficulty.isBlank()) {
-            view.showError("Dificultat invàlida.");
-            assert(model != null && view != null && validator != null && repository != null)
-                : "Invariant violat en sortir per dificultat invàlida";
-            return false;
-        }
-
-        // 2. Extracció de la graella actual i guardat al repositori
-        int[][] currentGrid = new int[9][9];
-        for (int row = 0; row < 9; row++) {
-            for (int col = 0; col < 9; col++) {
-                currentGrid[row][col] = model.getNumber(row, col);
-            }
-        }
-
-        boolean saved = repository.saveGame(difficulty, currentGrid);
-        if (!saved) {
-            view.showError("No s'ha pogut guardar la partida.");
-        }
-        
-        // Postcondició / Invariant de sortida (DbC)
-        assert(model != null && view != null && validator != null && repository != null)
-            : "Invariant violat en sortir de saveCurrentGame";
-        return saved;
-    }
+	public boolean saveCurrentGame() {
+	
+	    // PRECONDICIONS
+	    assert model != null && view != null
+	        && validator != null && repository != null;
+	
+	    // Comprovar que hi ha una partida iniciada
+	    if (currentDifficulty == null) {
+	        view.showError("No hi ha cap partida iniciada.");
+	        return false;
+	    }
+	
+	    // Extraccio de la graella actual
+	    int[][] currentGrid = new int[9][9];
+	
+	    for (int row = 0; row < 9; row++) {
+	        for (int col = 0; col < 9; col++) {
+	            currentGrid[row][col] = model.getNumber(row, col);
+	        }
+	    }
+	
+	    // Guardar amb la dificultat real de la partida
+	    boolean saved = repository.saveGame(
+	        currentDifficulty, currentGrid
+	    );
+	
+	    if (!saved) {
+	        view.showError("No s'ha pogut guardar la partida.");
+	    }
+	
+	    // INVARIANT DE SORTIDA
+	    assert model != null && view != null
+	        && validator != null && repository != null;
+	
+	    return saved;
+	}
     
     public SudokuBoard getModel() {
     	return this.model;

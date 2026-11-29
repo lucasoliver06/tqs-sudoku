@@ -266,42 +266,110 @@ class GameControllerTest {
     }
 	
 	@Test
-    void testSaveCurrentGame() {
-        // PATH COVERAGE I VALORS FRONTERA AMB MOCKITO (SudokuRepository) + MOCK MANUAL
-
-        // Dificultat vàlida i repositori guarda correctament -> retorna true, NO mostra error
-        mockView.showErrorCalled = false;
-        when(repository.saveGame(eq("EASY"), any(int[][].class))).thenReturn(true);
-        assertTrue(controller.saveCurrentGame("EASY"));
-        verify(repository, times(1)).saveGame(eq("EASY"), any(int[][].class));
-        assertFalse(mockView.showErrorCalled);
-
-        // Dificultat invàlida (null, buida o espais) -> NO crida repositori, mostra error, retorna false
-        reset(repository);
-        mockView.showErrorCalled = false;
-        assertFalse(controller.saveCurrentGame(null));
-        verify(repository, never()).saveGame(any(), any());
-        assertTrue(mockView.showErrorCalled);
-
-        mockView.showErrorCalled = false;
-        assertFalse(controller.saveCurrentGame(""));
-        verify(repository, never()).saveGame(any(), any());
-        assertTrue(mockView.showErrorCalled);
-
-        mockView.showErrorCalled = false;
-        assertFalse(controller.saveCurrentGame("   "));
-        verify(repository, never()).saveGame(any(), any());
-        assertTrue(mockView.showErrorCalled);
-
-        // Dificultat vàlida però repositori falla (false) -> mostra error i retorna false
-        reset(repository);
-        mockView.showErrorCalled = false;
-        when(repository.saveGame(eq("HARD"), any(int[][].class))).thenReturn(false);
-        assertFalse(controller.saveCurrentGame("HARD"));
-        verify(repository, times(1)).saveGame(eq("HARD"), any(int[][].class));
-        assertTrue(mockView.showErrorCalled);
-    }
-
+	void testSaveCurrentGame() {
+	
+	    // PATH COVERAGE AMB MOCKITO I MOCK MANUAL
+	
+	    // PARTICIO INVALIDA: NO HI HA CAP PARTIDA INICIADA
+	
+	    mockView.showErrorCalled = false;
+	
+	    assertFalse(controller.saveCurrentGame());
+	
+	    verify(repository, never()).saveGame(any(), any());
+	    assertTrue(mockView.showErrorCalled);
+	
+	
+	    // PARTICIO VALIDA: DESAMENT CORRECTE
+	
+	    reset(repository);
+	    mockView.showErrorCalled = false;
+	
+	    int[][] initialGrid = new int[9][9];
+	    initialGrid[0][0] = 5;
+	
+	    when(repository.loadBoard("Facil"))
+	        .thenReturn(initialGrid);
+	
+	    controller.startNewGame("Facil");
+	
+	    when(repository.saveGame(eq("Facil"), any(int[][].class)))
+	        .thenReturn(true);
+	
+	    assertTrue(controller.saveCurrentGame());
+	
+	    verify(repository, times(1))
+	        .saveGame(eq("Facil"), any(int[][].class));
+	
+	    assertFalse(mockView.showErrorCalled);
+	
+	
+	    // CAS ESPECIAL: CANVI DE DIFICULTAT DE LA PARTIDA
+	
+	    reset(repository);
+	    mockView.showErrorCalled = false;
+	
+	    when(repository.loadBoard("Dificil"))
+	        .thenReturn(new int[9][9]);
+	
+	    controller.startNewGame("Dificil");
+	
+	    when(repository.saveGame(eq("Dificil"), any(int[][].class)))
+	        .thenReturn(true);
+	
+	    assertTrue(controller.saveCurrentGame());
+	
+	    verify(repository, times(1))
+	        .saveGame(eq("Dificil"), any(int[][].class));
+	
+	    verify(repository, never())
+	        .saveGame(eq("Facil"), any(int[][].class));
+	
+	    assertFalse(mockView.showErrorCalled);
+	
+	
+	    // CAS ESPECIAL: CARREGA FALLIDA D'UNA NOVA PARTIDA
+	    // ES CONSERVA LA DIFICULTAT ANTERIOR
+	
+	    reset(repository);
+	
+	    when(repository.loadBoard("Mitjana")).thenReturn(null);
+	
+	    controller.startNewGame("Mitjana");
+	
+	    assertTrue(mockView.showErrorCalled);
+	
+	    mockView.showErrorCalled = false;
+	
+	    when(repository.saveGame(eq("Dificil"), any(int[][].class)))
+	        .thenReturn(true);
+	
+	    assertTrue(controller.saveCurrentGame());
+	
+	    verify(repository, times(1))
+	        .saveGame(eq("Dificil"), any(int[][].class));
+	
+	    verify(repository, never())
+	        .saveGame(eq("Mitjana"), any(int[][].class));
+	
+	    assertFalse(mockView.showErrorCalled);
+	
+	
+	    // PARTICIO INVALIDA: ERROR DEL REPOSITORI
+	
+	    reset(repository);
+	    mockView.showErrorCalled = false;
+	
+	    when(repository.saveGame(eq("Dificil"), any(int[][].class)))
+	        .thenReturn(false);
+	
+	    assertFalse(controller.saveCurrentGame());
+	
+	    verify(repository, times(1))
+	        .saveGame(eq("Dificil"), any(int[][].class));
+	
+	    assertTrue(mockView.showErrorCalled);
+	}
 }
 
 class MockSudokuView implements SudokuView {

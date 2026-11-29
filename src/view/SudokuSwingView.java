@@ -133,13 +133,15 @@ public class SudokuSwingView extends JFrame implements SudokuView {
         
      // Guardar la partida actual
         saveGameButton.addActionListener(e -> {
+
             if (controller != null) {
-                String selectedDifficulty = (String) difficulty.getSelectedItem();
-                boolean saved = controller.saveCurrentGame(selectedDifficulty);
+
+                boolean saved = controller.saveCurrentGame();
+
                 if (saved) {
                     JOptionPane.showMessageDialog(
                         this,
-                        "Partida guardada correctament (" + selectedDifficulty + ").",
+                        "Partida guardada correctament.",
                         "Guardar partida",
                         JOptionPane.INFORMATION_MESSAGE
                     );
