@@ -93,6 +93,12 @@ public class SudokuBoard {
 	}
 	
 	public boolean isInitialNumber(int row, int col) {
+		
+		// PRECONDICIONS
+	    if (row < 0 || row > 8 || col < 0 || col > 8) {
+	        throw new IllegalArgumentException("Coordenades fora dels limits");
+	    }
+		
 		return initialGrid[row][col] != 0;
 	}
 }
