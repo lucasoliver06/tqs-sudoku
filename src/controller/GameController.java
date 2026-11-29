@@ -2,6 +2,7 @@ package controller;
 
 import model.SudokuBoard;
 import model.SudokuValidator;
+import model.SudokuRepository;
 import view.SudokuView;
 
 public class GameController {
@@ -10,7 +11,7 @@ public class GameController {
     private SudokuValidator validator;
     private SudokuRepository repository;
 
-    public GameController(SudokuBoard model, SudokuView view, SudokuValidator validator) {
+    public GameController(SudokuBoard model, SudokuView view, SudokuValidator validator, SudokuRepository repository) {
     	this.model = model;
         this.view = view;
         this.validator = validator;
