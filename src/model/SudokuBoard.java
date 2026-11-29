@@ -55,7 +55,6 @@ public class SudokuBoard {
     	return grid[row][col];
     }
     
-
 	public boolean isSolved() {
 	
 	    for (int row = 0; row < 9; row++) {
@@ -91,6 +90,10 @@ public class SudokuBoard {
 	    }
 	
 	    return true;
+	}
+	
+	public boolean isInitialNumber(int row, int col) {
+		return false;
 	}
 
 }

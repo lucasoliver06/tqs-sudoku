@@ -326,4 +326,26 @@ class SudokuBoardTest {
 	
 	    assertEquals(9, solvedBoard.getNumber(8, 8));
 	}
+	
+
+	@Test
+	void testIsInitialNumber() {
+	
+	    int[][] initialGrid = new int[9][9];
+	    initialGrid[0][0] = 5;
+	
+	    SudokuBoard board = new SudokuBoard(initialGrid);
+	
+	    // PARTICIONS D'EQUIVALENCIA
+	
+	    // Casella fixa
+	    assertTrue(board.isInitialNumber(0, 0));
+	
+	    // Casella buida
+	    assertFalse(board.isInitialNumber(4, 4));
+	
+	    // Casella ocupada per l'usuari
+	    board.placeNumber(4, 4, 7);
+	    assertFalse(board.isInitialNumber(4, 4));
+	}
 }
