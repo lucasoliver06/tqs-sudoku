@@ -104,7 +104,6 @@ class GameControllerTest {
 
 	@Test
 	void testHandleClearCell() {
-		// ========================================
         // 1. PATH COVERAGE AMB MOCKITO + MOCK MANUAL (MockSudokuView)
 
         // Camí 1: Coordenades vàlides (fronteres 0,0 i 8,8) -> crida clearCell() i updateCell(0)
@@ -130,7 +129,6 @@ class GameControllerTest {
         assertFalse(mockView.updateCellCalled);
         assertTrue(mockView.showErrorCalled);
 
-        // =========================================
         // 2. VALORS FRONTERA I CONDITION/BRANCH COVERAGE (row, col)
 
         // Frontera superior de row (row > 8)
@@ -154,7 +152,13 @@ class GameControllerTest {
 
 	@Test
 	void testCheckVictoryCondition() {
-		fail("Not yet implemented");
+		mockView.showVictoryCalled = false;
+		when(model.isSolved()).thenReturn(true);
+
+		controller.checkVictoryCondition();
+
+		verify(model, times(1)).isSolved();
+		assertTrue(mockView.showVictoryCalled);
 	}
 
 }
