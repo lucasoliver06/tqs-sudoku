@@ -14,6 +14,7 @@ class GameControllerTest {
     private MockSudokuView mockView;
     private SudokuValidator validator;
     private GameController controller;
+	private SudokuRepository repository;
 	
 	@BeforeEach
     void setUp() {
@@ -21,7 +22,8 @@ class GameControllerTest {
         model = mock(SudokuBoard.class);
         validator = mock(SudokuValidator.class);
         mockView = new MockSudokuView(); // Mock manual (sense Mockito)
-        controller = new GameController(model, mockView, validator);
+		repository = mock(SudokuRepository.class);
+		controller = new GameController(model, mockView, validator, repository);
     }
 
 	@Test
@@ -157,6 +159,19 @@ class GameControllerTest {
 		verify(model, times(1)).isSolved();
 		assertFalse(mockView.showVictoryCalled);
 	}
+
+	@Test
+	void testStartNewGame() {
+    // Test bàsic: dificultat vàlida -> carrega tauler i reseteja la vista
+    int[][] newGrid = new int[9][9];
+    mockView.resetBoardCalled = false;
+    when(repository.loadBoard("EASY")).thenReturn(newGrid);
+
+    controller.startNewGame("EASY");
+
+    verify(repository, times(1)).loadBoard("EASY");
+    assertTrue(mockView.resetBoardCalled);
+}
 
 }
 
