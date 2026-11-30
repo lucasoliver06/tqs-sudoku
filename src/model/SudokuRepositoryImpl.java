@@ -14,7 +14,9 @@ public class SudokuRepositoryImpl implements SudokuRepository {
         this(Path.of("saves"));
     }
 
-    public SudokuRepositoryImpl(Path saveDir) {
+    public SudokuRepositoryImpl(Path saveDir) {        
+     // PRECONDICIÓ / INVARIANT (Disseny per Contracte)
+        assert saveDir != null : "El directori de guardat no pot ser null";
         this.saveDir = saveDir;
     }
 
