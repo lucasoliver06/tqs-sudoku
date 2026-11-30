@@ -52,10 +52,17 @@ public class SudokuBoard {
     }
     
     public int getNumber(int row, int col) {
+    	// PRECONDICIONS I INVARIANT (Disseny per Contracte)
+        assert grid != null && initialGrid != null : "Invariant violat: les graelles no poden ser null";
+        assert row >= 0 && row <= 8 && col >= 0 && col <= 8 : "Coordenades fora de rang (0-8)";
+    	
     	return grid[row][col];
     }
     
 	public boolean isSolved() {
+		
+		// INVARIANT (Disseny per Contracte)
+        assert grid != null && initialGrid != null : "Invariant violat: les graelles no poden ser null";
 	
 	    for (int row = 0; row < 9; row++) {
 	
