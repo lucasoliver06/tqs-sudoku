@@ -127,6 +127,46 @@ class SudokuValidatorTest {
 	        assertThrows(AssertionError.class,
 	            () -> validator.checkRow(board, data[0], data[1]));
 	    }
+	    
+
+		// LOOP TESTING: BUCLE SIMPLE
+	
+		// Una iteracio
+		int[][] firstGrid = new int[9][9];
+		firstGrid[4][0] = 5;
+		assertFalse(validator.checkRow(
+		    new SudokuBoard(firstGrid), 4, 5));
+	
+		// Dues iteracions
+		int[][] secondGrid = new int[9][9];
+		secondGrid[4][1] = 5;
+		assertFalse(validator.checkRow(
+		    new SudokuBoard(secondGrid), 4, 5));
+	
+		// Nombre intermedi d'iteracions
+		int[][] middleGrid = new int[9][9];
+		middleGrid[4][4] = 5;
+		assertFalse(validator.checkRow(
+		    new SudokuBoard(middleGrid), 4, 5));
+	
+		// N - 1 iteracions
+		int[][] penultimateGrid = new int[9][9];
+		penultimateGrid[4][7] = 5;
+		assertFalse(validator.checkRow(
+		    new SudokuBoard(penultimateGrid), 4, 5));
+	
+		// N iteracions amb sortida anticipada
+		int[][] lastGrid = new int[9][9];
+		lastGrid[4][8] = 5;
+		assertFalse(validator.checkRow(
+		    new SudokuBoard(lastGrid), 4, 5));
+	
+		// N iteracions amb finalitzacio natural
+		int[][] emptyGrid = new int[9][9];
+		assertTrue(validator.checkRow(
+		    new SudokuBoard(emptyGrid), 4, 5));
+	
+		// 0 i N + 1 iteracions no son possibles amb entrades valides.
 	}
 
 	@Test
