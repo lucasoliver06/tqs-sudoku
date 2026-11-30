@@ -14,16 +14,19 @@ class GameControllerTest {
     private MockSudokuView mockView;
     private SudokuValidator validator;
     private GameController controller;
-	private SudokuRepository repository;
+	private MockSudokuRepository repository;
 	
 	@BeforeEach
     void setUp() {
-     // Justificació Mockito: SudokuBoard encara l'està implementant el company
-        model = mock(SudokuBoard.class);
-        validator = mock(SudokuValidator.class);
-        mockView = new MockSudokuView(); // Mock manual (sense Mockito)
-		repository = mock(SudokuRepository.class);
-		controller = new GameController(model, mockView, validator, repository);
+		// MOCKS AMB MOCKITO
+	    model = mock(SudokuBoard.class);
+	    validator = mock(SudokuValidator.class);
+
+	    // MOCKS MANUALS
+	    mockView = new MockSudokuView();
+	    repository = new MockSudokuRepository();
+
+	    controller = new GameController(model, mockView, validator, repository);
     }
 
 	@Test
@@ -195,179 +198,185 @@ class GameControllerTest {
 
 	@Test
 	void testStartNewGame() {
-        // PATH COVERAGE I VALORS FRONTERA AMB MOCKITO (SudokuRepository) + MOCK MANUAL
 
-        // Dificultat vàlida i repositori retorna graella -> actualitza model i vista
-        int[][] newGrid = new int[9][9];
-        mockView.resetBoardCalled = false;
-        mockView.showErrorCalled = false;
-        when(repository.loadBoard("EASY")).thenReturn(newGrid);
+	    // PATH COVERAGE AMB MOCKS MANUALS
 
-        controller.startNewGame("EASY");
+	    // PARTICIO VALIDA: CARREGA CORRECTA
 
-        verify(repository, times(1)).loadBoard("EASY");
-        assertTrue(mockView.resetBoardCalled);
-        assertFalse(mockView.showErrorCalled);
+	    int[][] newGrid = new int[9][9];
 
-        // Dificultat invàlida (null, buida o només espais)
-        reset(repository);
-        mockView.resetBoardCalled = false;
-        mockView.showErrorCalled = false;
-        controller.startNewGame(null);
-        verify(repository, never()).loadBoard(any());
-        assertFalse(mockView.resetBoardCalled);
-        assertTrue(mockView.showErrorCalled);
+	    mockView.resetBoardCalled = false;
+	    mockView.showErrorCalled = false;
 
-        mockView.showErrorCalled = false;
-        controller.startNewGame("");
-        verify(repository, never()).loadBoard(any());
-        assertTrue(mockView.showErrorCalled);
+	    repository.boardToReturn = newGrid;
 
-        mockView.showErrorCalled = false;
-        controller.startNewGame("   ");
-        verify(repository, never()).loadBoard(any());
-        assertTrue(mockView.showErrorCalled);
+	    controller.startNewGame("EASY");
 
-        // Dificultat vàlida però repositori retorna null -> mostra error i NO reseteja vista
-        reset(repository);
-        mockView.resetBoardCalled = false;
-        mockView.showErrorCalled = false;
-        when(repository.loadBoard("HARD")).thenReturn(null);
+	    assertEquals(1, repository.loadBoardCalls);
+	    assertEquals("EASY", repository.lastLoadedDifficulty);
+	    assertTrue(mockView.resetBoardCalled);
+	    assertFalse(mockView.showErrorCalled);
 
-        controller.startNewGame("HARD");
 
-        verify(repository, times(1)).loadBoard("HARD");
-        assertFalse(mockView.resetBoardCalled);
-        assertTrue(mockView.showErrorCalled);
-        
-     // Partida guardada existent -> carrega tauler inicial i restaura els números de l'usuari com a editables
-        reset(repository);
-        mockView.resetBoardCalled = false;
-        mockView.updateCellCalled = false;
-        mockView.showErrorCalled = false;
+	    // PARTICIONS D'EQUIVALENCIA INVALIDES
 
-        int[][] initialGrid = new int[9][9];
-        initialGrid[0][0] = 5; // Pista fixa
+	    repository.reset();
 
-        int[][] savedGrid = new int[9][9];
-        savedGrid[0][0] = 5;   // Pista fixa
-        savedGrid[0][1] = 3;   // Número posat per l'usuari
+	    mockView.resetBoardCalled = false;
+	    mockView.showErrorCalled = false;
 
-        when(repository.loadBoard("Facil")).thenReturn(initialGrid);
-        when(repository.loadSavedGame("Facil")).thenReturn(savedGrid);
+	    controller.startNewGame(null);
 
-        controller.startNewGame("Facil");
+	    assertEquals(0, repository.loadBoardCalls);
+	    assertFalse(mockView.resetBoardCalled);
+	    assertTrue(mockView.showErrorCalled);
 
-        assertTrue(mockView.resetBoardCalled);
-        assertTrue(mockView.updateCellCalled);
-        assertTrue(controller.getModel().isInitialNumber(0, 0));
-        assertFalse(controller.getModel().isInitialNumber(0, 1));
-        assertEquals(3, controller.getModel().getNumber(0, 1));
-    }
+	    mockView.showErrorCalled = false;
+
+	    controller.startNewGame("");
+
+	    assertEquals(0, repository.loadBoardCalls);
+	    assertTrue(mockView.showErrorCalled);
+
+	    mockView.showErrorCalled = false;
+
+	    controller.startNewGame("   ");
+
+	    assertEquals(0, repository.loadBoardCalls);
+	    assertTrue(mockView.showErrorCalled);
+
+
+	    // PARTICIO INVALIDA: ERROR DEL REPOSITORI
+
+	    repository.reset();
+
+	    mockView.resetBoardCalled = false;
+	    mockView.showErrorCalled = false;
+
+	    repository.boardToReturn = null;
+
+	    controller.startNewGame("HARD");
+
+	    assertEquals(1, repository.loadBoardCalls);
+	    assertEquals("HARD", repository.lastLoadedDifficulty);
+	    assertFalse(mockView.resetBoardCalled);
+	    assertTrue(mockView.showErrorCalled);
+
+
+	    // CAS ESPECIAL: RECUPERACIO DE PARTIDA GUARDADA
+
+	    repository.reset();
+
+	    mockView.resetBoardCalled = false;
+	    mockView.updateCellCalled = false;
+	    mockView.showErrorCalled = false;
+
+	    int[][] initialGrid = new int[9][9];
+	    initialGrid[0][0] = 5;
+
+	    int[][] savedGrid = new int[9][9];
+	    savedGrid[0][0] = 5;
+	    savedGrid[0][1] = 3;
+
+	    repository.boardToReturn = initialGrid;
+	    repository.savedBoardToReturn = savedGrid;
+
+	    controller.startNewGame("Facil");
+
+	    assertEquals(1, repository.loadBoardCalls);
+	    assertEquals(1, repository.loadSavedGameCalls);
+
+	    assertTrue(mockView.resetBoardCalled);
+	    assertTrue(mockView.updateCellCalled);
+	    assertFalse(mockView.showErrorCalled);
+
+	    assertTrue(controller.getModel().isInitialNumber(0, 0));
+	    assertFalse(controller.getModel().isInitialNumber(0, 1));
+	    assertEquals(3, controller.getModel().getNumber(0, 1));
+	}
 	
 	@Test
 	void testSaveCurrentGame() {
 	
-	    // PATH COVERAGE AMB MOCKITO I MOCK MANUAL
+	    // PATH COVERAGE AMB MOCKS MANUALS
 	
-	    // PARTICIO INVALIDA: NO HI HA CAP PARTIDA INICIADA
+	    // PARTICIO INVALIDA: CAP PARTIDA INICIADA
 	
 	    mockView.showErrorCalled = false;
 	
 	    assertFalse(controller.saveCurrentGame());
-	
-	    verify(repository, never()).saveGame(any(), any());
+	    assertEquals(0, repository.saveGameCalls);
 	    assertTrue(mockView.showErrorCalled);
 	
 	
 	    // PARTICIO VALIDA: DESAMENT CORRECTE
 	
-	    reset(repository);
+	    repository.reset();
 	    mockView.showErrorCalled = false;
 	
 	    int[][] initialGrid = new int[9][9];
 	    initialGrid[0][0] = 5;
 	
-	    when(repository.loadBoard("Facil"))
-	        .thenReturn(initialGrid);
+	    repository.boardToReturn = initialGrid;
 	
 	    controller.startNewGame("Facil");
 	
-	    when(repository.saveGame(eq("Facil"), any(int[][].class)))
-	        .thenReturn(true);
+	    repository.saveResult = true;
 	
 	    assertTrue(controller.saveCurrentGame());
-	
-	    verify(repository, times(1))
-	        .saveGame(eq("Facil"), any(int[][].class));
-	
+	    assertEquals(1, repository.saveGameCalls);
+	    assertEquals("Facil", repository.lastSavedDifficulty);
+	    assertEquals(5, repository.lastSavedGrid[0][0]);
 	    assertFalse(mockView.showErrorCalled);
 	
 	
-	    // CAS ESPECIAL: CANVI DE DIFICULTAT DE LA PARTIDA
+	    // CAS ESPECIAL: CANVI DE DIFICULTAT
 	
-	    reset(repository);
+	    repository.reset();
 	    mockView.showErrorCalled = false;
 	
-	    when(repository.loadBoard("Dificil"))
-	        .thenReturn(new int[9][9]);
+	    repository.boardToReturn = new int[9][9];
 	
 	    controller.startNewGame("Dificil");
 	
-	    when(repository.saveGame(eq("Dificil"), any(int[][].class)))
-	        .thenReturn(true);
+	    repository.saveResult = true;
 	
 	    assertTrue(controller.saveCurrentGame());
-	
-	    verify(repository, times(1))
-	        .saveGame(eq("Dificil"), any(int[][].class));
-	
-	    verify(repository, never())
-	        .saveGame(eq("Facil"), any(int[][].class));
-	
+	    assertEquals(1, repository.saveGameCalls);
+	    assertEquals("Dificil", repository.lastSavedDifficulty);
 	    assertFalse(mockView.showErrorCalled);
 	
 	
-	    // CAS ESPECIAL: CARREGA FALLIDA D'UNA NOVA PARTIDA
+	    // CAS ESPECIAL: CARREGA FALLIDA
 	    // ES CONSERVA LA DIFICULTAT ANTERIOR
 	
-	    reset(repository);
+	    repository.reset();
 	
-	    when(repository.loadBoard("Mitjana")).thenReturn(null);
+	    repository.boardToReturn = null;
 	
 	    controller.startNewGame("Mitjana");
 	
 	    assertTrue(mockView.showErrorCalled);
 	
 	    mockView.showErrorCalled = false;
-	
-	    when(repository.saveGame(eq("Dificil"), any(int[][].class)))
-	        .thenReturn(true);
+	    repository.saveResult = true;
 	
 	    assertTrue(controller.saveCurrentGame());
-	
-	    verify(repository, times(1))
-	        .saveGame(eq("Dificil"), any(int[][].class));
-	
-	    verify(repository, never())
-	        .saveGame(eq("Mitjana"), any(int[][].class));
-	
+	    assertEquals(1, repository.saveGameCalls);
+	    assertEquals("Dificil", repository.lastSavedDifficulty);
 	    assertFalse(mockView.showErrorCalled);
 	
 	
 	    // PARTICIO INVALIDA: ERROR DEL REPOSITORI
 	
-	    reset(repository);
+	    repository.reset();
 	    mockView.showErrorCalled = false;
 	
-	    when(repository.saveGame(eq("Dificil"), any(int[][].class)))
-	        .thenReturn(false);
+	    repository.saveResult = false;
 	
 	    assertFalse(controller.saveCurrentGame());
-	
-	    verify(repository, times(1))
-	        .saveGame(eq("Dificil"), any(int[][].class));
-	
+	    assertEquals(1, repository.saveGameCalls);
+	    assertEquals("Dificil", repository.lastSavedDifficulty);
 	    assertTrue(mockView.showErrorCalled);
 	}
 }
@@ -399,3 +408,61 @@ class MockSudokuView implements SudokuView {
     	this.resetBoardCalled = true;
     }
 }
+
+class MockSudokuRepository implements SudokuRepository {
+
+    public int[][] boardToReturn;
+    public int[][] savedBoardToReturn;
+    public boolean saveResult;
+
+    public int loadBoardCalls;
+    public int loadSavedGameCalls;
+    public int saveGameCalls;
+
+    public String lastLoadedDifficulty;
+    public String lastSavedDifficulty;
+    public int[][] lastSavedGrid;
+
+    @Override
+    public int[][] loadBoard(String difficultyLevel) {
+
+        loadBoardCalls++;
+        lastLoadedDifficulty = difficultyLevel;
+
+        return boardToReturn;
+    }
+
+    @Override
+    public int[][] loadSavedGame(String difficultyLevel) {
+
+        loadSavedGameCalls++;
+
+        return savedBoardToReturn;
+    }
+
+    @Override
+    public boolean saveGame(String userId, int[][] currentGrid) {
+
+        saveGameCalls++;
+        lastSavedDifficulty = userId;
+        lastSavedGrid = currentGrid;
+
+        return saveResult;
+    }
+
+    public void reset() {
+
+        boardToReturn = null;
+        savedBoardToReturn = null;
+        saveResult = false;
+
+        loadBoardCalls = 0;
+        loadSavedGameCalls = 0;
+        saveGameCalls = 0;
+
+        lastLoadedDifficulty = null;
+        lastSavedDifficulty = null;
+        lastSavedGrid = null;
+    }
+}
+
